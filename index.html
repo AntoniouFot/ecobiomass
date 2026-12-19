@@ -100,6 +100,7 @@
     border: 1px solid var(--stone); border-radius: 10px; padding: 13px 14px; width: 100%;
   }
   .order-form input:focus{ outline: 2px solid var(--ember); outline-offset: 1px; border-color: transparent; }
+  .field-tk input{ max-width: 160px; }
   .hp{ position:absolute; left:-9999px; width:1px; height:1px; overflow:hidden; }
   .order-lines{ display:flex; flex-direction:column; margin-top: 6px; }
   .order-line{ display:flex; align-items:center; justify-content:space-between; gap: 16px; padding: 16px 0; border-bottom: 1px solid var(--stone); }
@@ -1128,7 +1129,7 @@ footer .legal-links{ border-top-color: rgba(255,255,255,.14); }
     <section class="order-steps" aria-labelledby="orderStepsTitle">
       <h2 id="orderStepsTitle">Πώς γίνεται η παραγγελία</h2>
       <ol>
-        <li>Συμπληρώνετε το ονοματεπώνυμο και το τηλέφωνό σας.</li>
+        <li>Συμπληρώνετε το ονοματεπώνυμο, το τηλέφωνο, τη διεύθυνση και τον ΤΚ σας.</li>
         <li>Γράφετε την ποσότητα που θέλετε από κάθε προϊόν. Το σύνολο υπολογίζεται αυτόματα.</li>
         <li>Πατάτε «Υποβολή παραγγελίας». Η παραγγελία σας έρχεται σε εμάς με email.</li>
         <li>Σας καλούμε τηλεφωνικά για να επιβεβαιώσουμε τη διαθεσιμότητα και να κανονίσουμε την παραλαβή ή την παράδοση.</li>
@@ -1147,6 +1148,14 @@ footer .legal-links{ border-top-color: rgba(255,255,255,.14); }
         <div class="field">
           <label for="o-phone">Τηλέφωνο</label>
           <input id="o-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required>
+        </div>
+        <div class="field">
+          <label for="o-address">Πλήρης διεύθυνση (οδός, αριθμός, περιοχή)</label>
+          <input id="o-address" name="address" type="text" autocomplete="street-address" required>
+        </div>
+        <div class="field field-tk">
+          <label for="o-tk">ΤΚ</label>
+          <input id="o-tk" name="postcode" type="text" autocomplete="postal-code" inputmode="numeric" maxlength="6" required>
         </div>
         <!-- spam trap: real people never see or fill this -->
         <div class="hp" aria-hidden="true"><label for="o-hp">Μην συμπληρώσετε αυτό το πεδίο</label><input id="o-hp" name="botcheck" type="text" tabindex="-1" autocomplete="off"></div>
@@ -1443,9 +1452,13 @@ footer .legal-links{ border-top-color: rgba(255,255,255,.14); }
     e.preventDefault();
     msg.hidden = true;
     const name = document.getElementById('o-name'), phone = document.getElementById('o-phone'), consent = document.getElementById('o-consent');
+    const address = document.getElementById('o-address'), tk = document.getElementById('o-tk');
+    const tkDigits = tk.value.replace(/\D/g, '');
     const digits = phone.value.replace(/\D/g, '');
     if(name.value.trim().length < 3) return fail('Συμπληρώστε το ονοματεπώνυμό σας.', name);
     if(digits.length < 10) return fail('Συμπληρώστε ένα τηλέφωνο με τουλάχιστον 10 ψηφία.', phone);
+    if(address.value.trim().length < 5) return fail('Συμπληρώστε την πλήρη διεύθυνσή σας (οδός, αριθμός, περιοχή).', address);
+    if(tkDigits.length !== 5) return fail('Συμπληρώστε τον ΤΚ σας (5 ψηφία).', tk);
     const chosen = PRODUCTS.filter(p => qty(p.id) > 0);
     if(!chosen.length) return fail('Επιλέξτε ποσότητα σε τουλάχιστον ένα προϊόν.', document.getElementById('q-' + PRODUCTS[0].id));
     if(!consent.checked) return fail('Για να συνεχίσετε, επιβεβαιώστε ότι διαβάσατε τους Όρους και την Πολιτική απορρήτου.', consent);
@@ -1459,6 +1472,8 @@ footer .legal-links{ border-top-color: rgba(255,255,255,.14); }
       from_name: 'ecobiomass.gr',
       'Ονοματεπώνυμο': name.value.trim(),
       'Τηλέφωνο': phone.value.trim(),
+      'Διεύθυνση': address.value.trim(),
+      'ΤΚ': tkDigits,
       'Παραγγελία': summary,
       'Συνολικό βάρος': kgs(chosen.reduce((a, p) => a + qty(p.id) * p.kg, 0)),
       'Ενδεικτικό σύνολο': eur(total) + ' (τιμές εργοστασίου με ΦΠΑ, χωρίς μεταφορικά)'
@@ -1471,7 +1486,7 @@ footer .legal-links{ border-top-color: rgba(255,255,255,.14); }
       if(!res.ok || data.success !== true) throw new Error(data.message || res.status);
       form.hidden = true; const steps = document.querySelector('.order-steps'); if(steps) steps.hidden = true; done.hidden = false; done.focus(); window.scrollTo(0, 0);
     }catch(err){
-      const body = encodeURIComponent(`Ονοματεπώνυμο: ${payload['Ονοματεπώνυμο']}\nΤηλέφωνο: ${payload['Τηλέφωνο']}\n\n${summary}\n\nΕνδεικτικό σύνολο: ${eur(total)}`);
+      const body = encodeURIComponent(`Ονοματεπώνυμο: ${payload['Ονοματεπώνυμο']}\nΤηλέφωνο: ${payload['Τηλέφωνο']}\nΔιεύθυνση: ${payload['Διεύθυνση']}, ΤΚ ${payload['ΤΚ']}\n\n${summary}\n\nΕνδεικτικό σύνολο: ${eur(total)}`);
       msg.innerHTML = 'Η παραγγελία δεν στάλθηκε. Δοκιμάστε ξανά, <a href="mailto:alt.biomass@gmail.com?subject=' + encodeURIComponent('Παραγγελία – ecobiomass.gr') + '&body=' + body + '">στείλτε την με email</a> ή καλέστε μας στο <a href="tel:+306981081647">+30 698 108 1647</a>.';
       msg.hidden = false;
     }finally{
