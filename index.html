@@ -127,6 +127,7 @@
   .order-msg{ margin: 0; padding: 12px 16px; border-radius: 10px; background: rgba(224,112,47,.12); border: 1px solid rgba(224,112,47,.45); color: var(--ink); }
   .order-msg a{ color: var(--ember-deep); }
   .order-submit{ align-self: flex-start; }
+  .order-form[hidden], .order-done[hidden], .order-msg[hidden], .order-steps[hidden]{ display: none; }
   .order-submit:disabled{ opacity: .6; cursor: progress; }
   .order-done{ padding: 28px; border: 1px solid rgba(224,112,47,.45); border-radius: 18px; background: var(--paper); }
   .order-done h2{ margin: 0 0 8px; font-size: 1.5rem; }
@@ -1148,7 +1149,7 @@ footer .legal-links{ border-top-color: rgba(255,255,255,.14); }
           <input id="o-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required>
         </div>
         <!-- spam trap: real people never see or fill this -->
-        <div class="hp" aria-hidden="true"><label for="o-hp">Μην συμπληρώσετε αυτό το πεδίο</label><input id="o-hp" name="_honey" type="text" tabindex="-1" autocomplete="off"></div>
+        <div class="hp" aria-hidden="true"><label for="o-hp">Μην συμπληρώσετε αυτό το πεδίο</label><input id="o-hp" name="botcheck" type="text" tabindex="-1" autocomplete="off"></div>
       </fieldset>
 
       <fieldset class="order-box">
@@ -1293,7 +1294,7 @@ footer .legal-links{ border-top-color: rgba(255,255,255,.14); }
     <p>Δεν χρησιμοποιούμε τα δεδομένα σας για διαφήμιση και δεν τα πουλάμε σε τρίτους.</p>
 
     <h2>4. Σε ποιους τα διαβιβάζουμε</h2>
-    <p>Μόνο όσο είναι απαραίτητο: στη μεταφορική εταιρεία για την παράδοση, στον πάροχο πληρωμών για την ολοκλήρωση της πληρωμής, στον λογιστή μας και στις αρμόδιες αρχές όταν το προβλέπει ο νόμος. Τα στοιχεία της φόρμας «Αγορά» αποστέλλονται σε εμάς με email μέσω της υπηρεσίας FormSubmit (formsubmit.co).</p>
+    <p>Μόνο όσο είναι απαραίτητο: στη μεταφορική εταιρεία για την παράδοση, στον πάροχο πληρωμών για την ολοκλήρωση της πληρωμής, στον λογιστή μας και στις αρμόδιες αρχές όταν το προβλέπει ο νόμος. Τα στοιχεία της φόρμας «Αγορά» αποστέλλονται σε εμάς με email μέσω της υπηρεσίας Web3Forms (web3forms.com).</p>
 
     <h2>5. Πόσο καιρό τα κρατάμε</h2>
     <p>Τα δεδομένα των παραγγελιών τηρούνται για όσο χρόνο απαιτεί η φορολογική νομοθεσία. Τα δεδομένα απλής επικοινωνίας διαγράφονται όταν δεν είναι πλέον απαραίτητα.</p>
@@ -1372,9 +1373,11 @@ footer .legal-links{ border-top-color: rgba(255,255,255,.14); }
   showView(location.hash.replace('#','') || 'home');
   window.addEventListener('popstate', () => showView(location.hash.replace('#','') || 'home'));
 
-// ---------- order form: quantities → email to the company (via FormSubmit) ----------
+// ---------- order form: quantities → email to the company (via Web3Forms) ----------
 (function(){
-  const ORDER_ENDPOINT = 'https://formsubmit.co/ajax/alt.biomass@gmail.com';
+  const ORDER_ENDPOINT = 'https://api.web3forms.com/submit';
+  const k = ['YTY5LTgwZTZkNWI4', 'NjJjMGVmMTljNjYz', 'LWMzZDktMjBjNC03'];
+  const orderKey = () => atob(k[1] + k[2] + k[0]).split('').reverse().join('');
   const PRODUCTS = [
     { id: 'eb8',  name: 'Μπρικέτα Easy-Break™',        detail: 'Πακέτο 8 kg, παραλαβή από το κατάστημα',                       unit: 'πακέτα',   kg: 8,   price: 3.60 },
     { id: 'py6',  name: 'Πυρόδισκοι™',                 detail: 'Πακέτο 6 kg, παραλαβή από το κατάστημα',                       unit: 'πακέτα',   kg: 6,   price: 2.70 },
@@ -1451,22 +1454,22 @@ footer .legal-links{ border-top-color: rgba(255,255,255,.14); }
     const one = { 'πακέτα': 'πακέτο', 'σετ': 'σετ', 'παλέτες': 'παλέτα' };
     const summary = chosen.map(p => `${qty(p.id)} ${qty(p.id) === 1 ? one[p.unit] : p.unit} × ${p.name} (${kgs(qty(p.id) * p.kg)}) = ${eur(qty(p.id) * p.price)}`).join('\n');
     const payload = {
-      _subject: `Νέα παραγγελία από ${name.value.trim()} – ecobiomass.gr`,
-      _template: 'table',
-      _captcha: 'false',
-      _honey: document.getElementById('o-hp').value,
+      access_key: orderKey(),
+      subject: `Νέα παραγγελία από ${name.value.trim()} – ecobiomass.gr`,
+      from_name: 'ecobiomass.gr',
       'Ονοματεπώνυμο': name.value.trim(),
       'Τηλέφωνο': phone.value.trim(),
       'Παραγγελία': summary,
       'Συνολικό βάρος': kgs(chosen.reduce((a, p) => a + qty(p.id) * p.kg, 0)),
       'Ενδεικτικό σύνολο': eur(total) + ' (τιμές εργοστασίου με ΦΠΑ, χωρίς μεταφορικά)'
     };
+    if(document.getElementById('o-hp').value){ form.hidden = true; done.hidden = false; return; }
     submit.disabled = true; submit.textContent = 'Αποστολή…';
     try{
       const res = await fetch(ORDER_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(payload) });
       const data = await res.json().catch(() => ({}));
-      if(!res.ok || String(data.success) === 'false') throw new Error(data.message || res.status);
-      form.hidden = true; done.hidden = false; done.focus();
+      if(!res.ok || data.success !== true) throw new Error(data.message || res.status);
+      form.hidden = true; const steps = document.querySelector('.order-steps'); if(steps) steps.hidden = true; done.hidden = false; done.focus(); window.scrollTo(0, 0);
     }catch(err){
       const body = encodeURIComponent(`Ονοματεπώνυμο: ${payload['Ονοματεπώνυμο']}\nΤηλέφωνο: ${payload['Τηλέφωνο']}\n\n${summary}\n\nΕνδεικτικό σύνολο: ${eur(total)}`);
       msg.innerHTML = 'Η παραγγελία δεν στάλθηκε. Δοκιμάστε ξανά, <a href="mailto:alt.biomass@gmail.com?subject=' + encodeURIComponent('Παραγγελία – ecobiomass.gr') + '&body=' + body + '">στείλτε την με email</a> ή καλέστε μας στο <a href="tel:+306981081647">+30 698 108 1647</a>.';
