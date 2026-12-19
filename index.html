@@ -19,17 +19,17 @@
 <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@300..900&family=Noto+Serif:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   :root{
-    --ash:   #2a1c15;   /* page — walnut wall in the dark */
-    --paper: #34241b;   /* raised surfaces */
-    --stone: #4d392c;   /* rules, borders */
-    --char:  #1d140f;   /* header, footer — deepest shadow */
-    --ink:   #f3e5d0;   /* text — candlelight cream */
-    --ink-2: #e2d0b8;   /* body copy */
-    --bark:  #bfa58a;   /* secondary text */
-    --moss:  #4fa585;   /* Easy-Break (label teal, lifted for dark) */
-    --moss-deep: #7cc5a7;
-    --ember: #e07a35;   /* Πυρόδισκοι / flame */
-    --ember-deep: #f0a061;
+    --ash:   #120d0a;   /* page — the dark around the fire */
+    --paper: #1c1511;   /* raised surfaces */
+    --stone: #30251e;   /* rules, borders */
+    --char:  #0b0705;   /* header, footer — deepest shadow */
+    --ink:   #f4e8d6;   /* text — candlelight cream */
+    --ink-2: #d9c8b2;   /* body copy */
+    --bark:  #a8927c;   /* secondary text */
+    --moss:  #d9973f;   /* Easy-Break — amber, like a glowing log */
+    --moss-deep: #f0bd70;
+    --ember: #e0702f;   /* Πυρόδισκοι — flame orange */
+    --ember-deep: #f29a5c;
     --accent: var(--moss);
     --accent-deep: var(--moss-deep);
 
@@ -43,7 +43,7 @@
   html{ background: var(--char); scroll-padding-top: var(--head-h); color-scheme: dark; }
   html,body{ margin:0; padding:0; }
   body{
-    background: radial-gradient(ellipse 90% 50% at 50% 0%, #3a2519 0%, rgba(58,37,25,0) 70%) no-repeat, var(--ash);
+    background: radial-gradient(ellipse 80% 45% at 50% 0%, rgba(150,62,22,.20) 0%, rgba(150,62,22,0) 70%) no-repeat, var(--ash);
     color: var(--ink);
     font-family: var(--f-sans); font-size: 17px; line-height: 1.6;
     font-feature-settings: "ss01";
@@ -73,7 +73,7 @@
     display:block; font-family: var(--f-sans); font-weight: 800; font-size: 1.6rem;
     letter-spacing: -0.04em; line-height: 1; color: #fff;
   }
-  .wordmark-tld{ font-weight: 500; color: #8fc9b8; letter-spacing: -0.02em; }
+  .wordmark-tld{ font-weight: 500; color: #e9a062; letter-spacing: -0.02em; }
   nav ul{ list-style:none; display:flex; gap: 6px; margin:0; padding:0; }
   nav a{
     display:block; padding: 9px 16px; border-radius: 999px;
@@ -94,18 +94,23 @@
     position: relative; overflow:hidden; isolation: isolate;
     min-height: min(calc(100svh - var(--head-h)), max(540px, 43vw));
     display:flex; align-items:center;
-    background: #1d140f;
+    background:
+      radial-gradient(ellipse 45% 60% at 70% 58%, rgba(214,103,42,.30) 0%, rgba(214,103,42,0) 70%),
+      radial-gradient(ellipse 80% 70% at 65% 100%, rgba(120,48,18,.35) 0%, rgba(120,48,18,0) 70%),
+      #1a120d;
   }
   .hero-scene{
     position:absolute; inset:0; width:100%; height:100%; z-index:-2;
-    object-fit: cover; object-position: 30% 62%;
-    image-rendering: pixelated; image-rendering: crisp-edges;
+    display:block; cursor: grab; touch-action: pan-y;
   }
+  .hero-scene:active{ cursor: grabbing; }
+  .hero-content{ pointer-events: none; }
+  .hero-content .buttons{ pointer-events: auto; }
   .hero::before{
     content:""; position:absolute; inset:0; z-index:-1; pointer-events:none;
     background:
-      linear-gradient(90deg, rgba(22,13,9,.78) 0%, rgba(22,13,9,.5) 28%, rgba(22,13,9,.0) 50%),
-      linear-gradient(0deg, rgba(22,13,9,.55) 0%, rgba(22,13,9,0) 30%);
+      linear-gradient(90deg, rgba(22,13,9,.55) 0%, rgba(22,13,9,.0) 45%),
+      linear-gradient(0deg, rgba(22,13,9,.5) 0%, rgba(22,13,9,0) 25%);
   }
   .hero-content{
     position: relative;
@@ -145,13 +150,28 @@
 
   @media (max-width: 820px){
     .hero{ align-items:flex-start; min-height: calc(100svh - var(--head-h)); }
-    .hero-scene{ object-position: 66% 60%; }
     .hero::before{
-      background: linear-gradient(180deg, rgba(22,13,9,.9) 0%, rgba(22,13,9,.7) 32%, rgba(22,13,9,0) 58%);
+      background: linear-gradient(180deg, rgba(22,13,9,.55) 0%, rgba(22,13,9,0) 45%);
+    }
+    .hero{
+      background:
+        radial-gradient(ellipse 70% 40% at 50% 72%, rgba(214,103,42,.32) 0%, rgba(214,103,42,0) 70%),
+        #1a120d;
     }
     .hero-content{ padding-top: 40px; }
   }
 
+  /* ---------- Products header band (3D) ---------- */
+  .band{
+    position: relative; overflow: hidden; height: clamp(240px, 40vh, 400px);
+    background:
+      radial-gradient(ellipse 45% 85% at 74% 62%, rgba(214,103,42,.22) 0%, rgba(214,103,42,0) 70%),
+      linear-gradient(180deg, #120b08 0%, #1d140f 100%);
+    border-bottom: 1px solid rgba(255,190,130,.08);
+  }
+  .band canvas{ position:absolute; inset:0; width:100%; height:100%; display:block; }
+  .band-inner{ position: relative; z-index: 1; height: 100%; max-width: var(--wrap); margin: 0 auto; padding: 0 var(--gut) clamp(24px, 4vh, 44px); display:flex; align-items:flex-end; pointer-events:none; }
+  .band .products-title{ margin: 0; }
   /* ---------- Products listing ---------- */
   .products-main{ max-width: var(--wrap); margin: 0 auto; padding: clamp(48px, 8vh, 96px) var(--gut) clamp(64px, 10vh, 120px); }
   .products-title{
@@ -169,7 +189,7 @@
   }
   .product-card[data-nav="proion-1"]{ --accent: var(--moss); --accent-deep: var(--moss-deep); }
   .product-card[data-nav="proion-2"]{ --accent: var(--ember); --accent-deep: var(--ember-deep); }
-  .product-card:hover{ border-color: var(--accent); box-shadow: 0 18px 40px -24px rgba(0,0,0,.55); }
+  .product-card:hover{ border-color: rgba(224,122,53,.55); box-shadow: 0 0 0 1px rgba(224,122,53,.25), 0 22px 60px -26px rgba(224,110,40,.55); }
   .product-media{ position:relative; aspect-ratio: 4 / 3; overflow:hidden; background: #3a281e; }
   .product-media > *{ position:absolute; inset:0; width:100%; height:100%; }
   .product-media .eb-photo{ background-size: cover; background-position: center 45%; transition: transform .6s cubic-bezier(.2,.7,.2,1); }
@@ -437,7 +457,7 @@
 
 <div class="view active" id="view-home">
   <section class="hero">
-    <canvas id="hearth-canvas" class="hero-scene" role="img" aria-label="Pixel art: τζάκι που καίει μπρικέτες σε ζεστό σαλόνι, με χιόνι έξω από το παράθυρο"></canvas>
+    <canvas id="hero3d" class="hero-scene" role="img" aria-label="3D σαλόνι με τζάκι από τούβλα όπου καίνε μπρικέτες"></canvas>
     <div class="hero-content">
       <h1>ecobiomass</h1>
       <p class="intro">
@@ -451,8 +471,11 @@
 </div>
 
 <div class="view" id="view-proionta">
+  <section class="band">
+    <canvas id="band3d" role="img" aria-label="Πριονίδι μαζεύεται και γίνεται μπρικέτα Easy-Break™"></canvas>
+    <div class="band-inner"><h1 class="products-title">Προϊόντα</h1></div>
+  </section>
   <main class="products-main">
-    <h1 class="products-title">Προϊόντα</h1>
     <div class="products-grid">
 
       <button class="product-card" data-nav="proion-1">
@@ -1057,272 +1080,8 @@
 <style>
 </style>
 <!-- IMAGES-END -->
-<script>
-(function(){
-  const cv = document.getElementById('hearth-canvas');
-  if(!cv) return;
-  const W = 272, H = 108;
-  let OX = 0;               // furniture is drawn shifted right, leaving plain wall for the text
-  cv.width = W; cv.height = H;
-  const ctx = cv.getContext('2d');
-  const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  // seeded random so the static scene is identical every load
-  let seed = 7;
-  const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-
-  const base = new Uint8ClampedArray(W * H * 4);
-  const hex = h => [parseInt(h.slice(1,3),16), parseInt(h.slice(3,5),16), parseInt(h.slice(5,7),16)];
-  function px(x, y, c){
-    x = (x + OX) | 0; y |= 0; if(x < 0 || y < 0 || x >= W || y >= H) return;
-    const i = (y * W + x) * 4, k = typeof c === 'string' ? hex(c) : c;
-    base[i] = k[0]; base[i+1] = k[1]; base[i+2] = k[2]; base[i+3] = 255;
-  }
-  function rect(x, y, w, h, c){ for(let j = y; j < y + h; j++) for(let i = x; i < x + w; i++) px(i, j, c); }
-  function ellipse(cx, cy, rx, ry, c){
-    for(let j = -ry; j <= ry; j++) for(let i = -rx; i <= rx; i++)
-      if((i*i)/(rx*rx+0.5) + (j*j)/(ry*ry+0.5) <= 1) px(cx + i, cy + j, c);
-  }
-
-  // ---------- room ----------
-  // wall
-  rect(0, 0, W, 80, '#3f2a21');
-  for(let x = 0; x < W; x += 8) rect(x, 0, 1, 66, '#463026');           // wallpaper stripes
-  for(let x = 4; x < W; x += 8) for(let y = 3; y < 66; y += 8) px(x, y, '#4d352a'); // tiny motif
-  // wainscot
-  rect(0, 64, W, 16, '#33211a'); rect(0, 64, W, 1, '#4a3125'); rect(0, 79, W, 1, '#24160f');
-  for(let x = 4; x < W; x += 22){ rect(x, 67, 18, 1, '#2a1a13'); rect(x, 76, 18, 1, '#3c281e'); rect(x, 67, 1, 10, '#2a1a13'); rect(x + 17, 67, 1, 10, '#3c281e'); }
-  // floor planks
-  rect(0, 80, W, 28, '#5a3a25');
-  for(let y = 80; y < H; y += 5){
-    rect(0, y, W, 1, '#4a2f1d');
-    const off = ((y / 5) % 3) * 23;
-    for(let x = off; x < W; x += 61) rect(x, y, 1, 5, '#4a2f1d');
-    for(let x = 0; x < W; x += 3) if(rnd() < 0.12) px(x, y + 2, '#63412a');
-  }
-
-  OX = 80;
-  // ---------- window (left) ----------
-  rect(12, 8, 36, 48, '#5e3a22');                   // frame
-  rect(15, 11, 30, 42, '#16223b');                  // sky
-  for(let y = 11; y < 53; y++){ const t = (y - 11) / 42; const c = [22 + t*18, 34 + t*20, 59 + t*24]; rect(15, y, 30, 1, c); }
-  ellipse(38, 17, 3, 3, '#efe6c6'); px(37, 16, '#fff8e0'); px(39, 18, '#d9cfae');
-  [[18,14],[24,19],[31,13],[20,26],[42,27],[28,24],[17,33],[35,30]].forEach(([x,y]) => px(x, y, '#cfd8ea'));
-  // distant snowy hills + pine trees
-  for(let x = 15; x < 45; x++){ const h = 6 + Math.round(2*Math.sin(x/4) + Math.sin(x/1.7)); rect(x, 53 - h, 1, h, '#c9d3e3'); }
-  [[19,45],[27,43],[39,44]].forEach(([x,y]) => { for(let r = 0; r < 6; r++) rect(x - (r>>1), y + r, 1 + 2*(r>>1), 1, '#1d3a33'); px(x, y + 6, '#2b1c12'); });
-  rect(29, 11, 2, 42, '#5e3a22'); rect(15, 30, 30, 2, '#5e3a22');   // mullions
-  rect(10, 55, 40, 3, '#6e4528'); rect(10, 55, 40, 1, '#e6ecf5');   // sill with snow
-  // curtains
-  for(let y = 4; y < 62; y++){
-    const sway = Math.round(Math.sin(y / 9));
-    rect(6 + sway, y, 8, 1, '#7a2c27'); px(8 + sway, y, '#8e3630'); px(12 + sway, y, '#63231f');
-    rect(46 - sway, y, 8, 1, '#7a2c27'); px(48 - sway, y, '#8e3630'); px(52 - sway, y, '#63231f');
-  }
-  rect(4, 3, 52, 2, '#3a2418');                     // rod
-  px(3, 3, '#b8893f'); px(56, 3, '#b8893f');
-
-  // ---------- painting above mantel ----------
-  rect(83, 3, 26, 14, '#b8893f'); rect(84, 4, 24, 12, '#8a6328');
-  rect(85, 5, 22, 10, '#e2b884');
-  for(let x = 85; x < 107; x++){ const h = Math.round(4 + 2*Math.sin(x/3)); rect(x, 15 - h, 1, h, '#6f7f5a'); }
-  for(let x = 85; x < 107; x++) rect(x, 13, 1, 2, '#4f5f3e');
-  ellipse(101, 8, 1, 1, '#f6e2a8');
-
-  // ---------- fireplace ----------
-  const FX = 66, FY = 30, FW = 60, FH = 50;
-  // brick surround
-  rect(FX, FY, FW, FH, '#6e3426');
-  for(let y = FY; y < FY + FH; y += 4){
-    rect(FX, y, FW, 1, '#4b231a');
-    const off = ((y - FY) / 4) % 2 ? 4 : 0;
-    for(let x = FX + off; x < FX + FW; x += 8) rect(x, y, 1, 4, '#4b231a');
-    for(let x = FX; x < FX + FW; x++) if(rnd() < 0.18) px(x, y + 1 + (rnd()*2|0), rnd() < .5 ? '#7c3d2d' : '#62301f');
-  }
-  // mantel shelf
-  rect(58, 25, 76, 5, '#5c3720'); rect(58, 25, 76, 1, '#80512e'); rect(58, 29, 76, 1, '#3c2414');
-  rect(62, 30, 68, 2, '#4a2c19');
-  // firebox opening (with arched top)
-  const BX = 80, BY = 45, BW = 32, BH = 35;
-  rect(BX, BY + 3, BW, BH - 3, '#150c09');
-  rect(BX + 2, BY + 1, BW - 4, 2, '#150c09'); rect(BX + 5, BY, BW - 10, 1, '#150c09');
-  // soot back bricks
-  for(let y = BY + 6; y < BY + BH; y += 4){ for(let x = BX + 1; x < BX + BW - 1; x++) if((x + y) % 8 === 0) px(x, y, '#21130e'); }
-  rect(BX - 2, BY + 3, 2, BH - 3, '#8a7d70'); rect(BX + BW, BY + 3, 2, BH - 3, '#8a7d70');   // stone jambs
-  rect(BX + 2, BY - 1, BW - 4, 1, '#8a7d70'); px(BX + 1, BY, '#8a7d70'); px(BX + BW - 2, BY, '#8a7d70');
-  px(BX, BY + 1, '#8a7d70'); px(BX + BW - 1, BY + 1, '#8a7d70'); px(BX, BY + 2, '#8a7d70'); px(BX + BW - 1, BY + 2, '#8a7d70');
-  // hearth slab
-  rect(56, 80, 80, 6, '#776d63'); rect(56, 80, 80, 1, '#998e82'); rect(56, 85, 80, 1, '#5c534b');
-  for(let x = 70; x < 136; x += 20) rect(x, 81, 1, 4, '#655c53');
-
-  // ---------- mantel décor ----------
-  // candles
-  [[68,18],[73,20],[121,19]].forEach(([x,y]) => { rect(x, y, 3, 25 - y, '#eadfc4'); rect(x, y, 1, 25 - y, '#f7efdc'); px(x+1, y - 1, '#2b1c12'); });
-  // little clock
-  rect(92, 16, 9, 9, '#4e2f1a'); rect(93, 17, 7, 7, '#e9dcbf'); px(96, 18, '#2b1c12'); px(96, 19, '#2b1c12'); px(96, 20, '#2b1c12'); px(97, 20, '#2b1c12'); px(98, 20, '#2b1c12');
-  rect(91, 24, 11, 1, '#3a2213');
-  // plant
-  rect(108, 20, 6, 5, '#9a5a3a'); rect(108, 20, 6, 1, '#b06c46');
-  [[109,17],[110,15],[111,14],[112,16],[113,18],[107,18],[111,17],[110,18],[112,19]].forEach(([x,y]) => px(x, y, '#5c8a43'));
-  [[110,16],[111,15],[112,17]].forEach(([x,y]) => px(x, y, '#78a85a'));
-  // garland along mantel edge
-  for(let x = 60; x < 132; x++){ const y = 30 + Math.round(1.2 + Math.sin((x - 60) / 3.8) * 1.2); px(x, y, '#2f5a3a'); if(x % 7 === 3) px(x, y + 1, '#c23b2f'); if(x % 11 === 6) px(x, y + 1, '#e3b34a'); }
-
-  // ---------- basket of Easy-Break briquettes (left of hearth) ----------
-  rect(36, 74, 20, 12, '#8a5a2b');
-  for(let y = 75; y < 86; y += 2) rect(36, y, 20, 1, '#6f4520');
-  for(let x = 37; x < 56; x += 3) rect(x, 74, 1, 12, '#9d6b36');
-  // log ends poking out
-  [[40,72],[46,72],[52,72],[43,68],[49,68]].forEach(([x,y]) => {
-    ellipse(x, y, 3, 3, '#241c18');
-    ellipse(x, y, 2, 2, '#7a5538');
-    px(x - 1, y - 1, '#93694a'); px(x, y - 1, '#93694a');
-    px(x, y, '#3a2a20');
-  });
-  rect(35, 86, 22, 1, '#3a2414');
-
-  // ---------- bucket of Πυρόδισκοι (right of hearth) ----------
-  rect(140, 76, 12, 10, '#5d6a70'); rect(140, 76, 12, 1, '#7d8a90'); rect(141, 79, 10, 1, '#4c585e');
-  for(let i = 0; i < 4; i++){ ellipse(143 + i*2, 75 - (i%2), 2, 1, '#7a5236'); px(143 + i*2, 74 - (i%2), '#9a6c48'); }
-  rect(139, 86, 14, 1, '#3a2414');
-
-  // ---------- armchair (right, cropped) ----------
-  rect(160, 52, 32, 34, '#6d2f26');                 // back
-  rect(160, 52, 32, 2, '#843a2f');
-  rect(156, 66, 10, 20, '#7a352b'); rect(156, 66, 10, 2, '#924236');   // arm
-  rect(166, 72, 26, 14, '#7a352b'); rect(166, 72, 26, 1, '#924236');  // seat
-  rect(158, 86, 2, 4, '#3a2213'); rect(186, 86, 2, 4, '#3a2213');
-  // knitted throw
-  for(let y = 54; y < 74; y++) for(let x = 174; x < 188; x++){
-    const c = ((x >> 1) + (y >> 1)) % 2 ? '#c8a368' : '#b0884d'; px(x - Math.round((y - 54) / 6), y, c);
-  }
-  // mug on the arm
-  rect(158, 62, 4, 4, '#e8e1d2'); px(162, 63, '#e8e1d2'); px(162, 64, '#e8e1d2'); rect(158, 62, 4, 1, '#5a3420');
-
-  // ---------- light map: warm falloff from the fire ----------
-  const LX = 96 + OX, LY = 66;
-  const light = new Float32Array(W * H);
-  for(let y = 0; y < H; y++) for(let x = 0; x < W; x++){
-    const dx = (x - LX) / 1.15, dy = (y - LY) * 1.1;
-    light[y * W + x] = 1 / (1 + (dx*dx + dy*dy) / 1100);
-  }
-  const winMask = new Uint8Array(W * H);
-  for(let y = 11; y < 53; y++) for(let x = 15; x < 45; x++) winMask[y * W + x + OX] = 1;
-
-  // ---------- fire (classic cellular fire) ----------
-  const PAL = [[7,7,7],[31,7,7],[47,15,7],[71,15,7],[87,23,7],[103,31,7],[119,31,7],[143,39,7],[159,47,7],[175,63,7],[191,71,7],[199,71,7],[223,79,7],[223,87,7],[223,87,7],[215,95,7],[215,95,7],[215,103,15],[207,111,15],[207,119,15],[207,127,15],[207,135,23],[223,131,23],[226,138,25],[229,145,28],[231,151,31],[235,160,36],[239,170,44],[242,180,52],[245,190,62],[247,198,74],[249,206,88],[251,214,104],[252,222,124],[253,230,150],[254,238,182],[255,246,214]];
-  const GX = BX + 1, GW = BW - 2, GY = BY + 2, GH = 32;   // fire grid
-  const fire = new Uint8Array(GW * GH);
-  let windT = 0;
-  function seedFire(){
-    for(let x = 0; x < GW; x++){
-      const edge = Math.min(x, GW - 1 - x);
-      fire[(GH - 1) * GW + x] = edge < 2 ? 18 : edge < 5 ? 30 : 36;
-    }
-  }
-  function stepFire(){
-    windT++;
-    // the bed breathes: source intensity pulses a little
-    for(let x = 0; x < GW; x++){ const edge = Math.min(x, GW - 1 - x); const top = edge < 2 ? 18 : edge < 5 ? 30 : 36; fire[(GH - 1) * GW + x] = Math.random() < 0.12 ? top - 6 : top; }
-    for(let x = 0; x < GW; x++) for(let y = 1; y < GH; y++){
-      const src = y * GW + x, v = fire[src];
-      if(v === 0){ fire[src - GW] = 0; continue; }
-      const wind = Math.sin(windT * 0.09) * 0.45 + Math.sin(windT * 0.23) * 0.25;
-      const sh = Math.max(-1, Math.min(1, Math.round(Math.random() * 2 - 1 + wind)));
-      const nx = x + sh;
-      if(nx < 0 || nx >= GW) continue;
-      const q = Math.random();
-      let dec = q < 0.15 ? 0 : q < 0.6 ? 1 : 2;
-      const up = (GH - y) / GH;                       // 0 at the bed, 1 at the top
-      const half = (GW / 2) * (1 - 0.72 * up);        // flames narrow as they rise
-      if(Math.abs(nx - (GW - 1) / 2) > half) dec += 2;
-      fire[(y - 1) * GW + nx] = Math.max(0, v - dec);
-    }
-  }
-  seedFire();
-  for(let i = 0; i < 60; i++) stepFire();
-
-  // briquettes inside the firebox (drawn over the fire)
-  function drawLogs(out, t){
-    const logs = [[BX + 3, 73, 14], [BX + 15, 73, 14], [BX + 8, 68, 15]];
-    logs.forEach(([x, y, len], n) => {
-      for(let i = 0; i < len; i++) for(let j = 0; j < 5; j++){
-        let c = j === 0 ? [62,50,44] : j === 4 ? [26,20,18] : [40,32,29];
-        if(j === 0 && ((i * 7 + n * 3 + (t >> 2)) % 9) < 2) c = [255, 122 + ((i*13+t) % 40), 26];
-        if(j === 1 && ((i * 5 + n + (t >> 3)) % 13) === 0) c = [214, 82, 20];
-        set(out, x + i, y + j, c);
-      }
-      // end cap with growth rings (like the real briquette)
-      [[0,1],[0,2],[0,3],[1,1],[1,2],[1,3]].forEach(([a,b]) => set(out, x + len - 1 + a, y + b, a ? [107,74,51] : [138,100,70]));
-      set(out, x + len, y + 2, [84,58,40]);
-    });
-    // grate
-    for(let i = BX + 2; i < BX + BW - 2; i++) set(out, i, 78, [34,30,28]);
-    for(let i = BX + 4; i < BX + BW - 4; i += 8){ set(out, i, 79, [34,30,28]); }
-  }
-  function set(out, x, y, c){ x = (x + OX) | 0; if(x < 0 || x >= W || y < 0 || y >= H) return; const i = (y * W + x) * 4; out[i] = c[0]; out[i+1] = c[1]; out[i+2] = c[2]; out[i+3] = 255; }
-
-  // snow + embers
-  const snow = Array.from({length: 26}, () => ({ x: 15 + Math.random() * 30, y: 11 + Math.random() * 42, s: 0.15 + Math.random() * 0.3, w: Math.random() * 6.28 }));
-  const embers = [];
-
-  const img = ctx.createImageData(W, H);
-  let t = 0;
-  function frame(){
-    const out = img.data;
-    out.set(base);
-    const flick = 0.9 + 0.08 * Math.sin(t * 0.7) + 0.05 * Math.sin(t * 2.3) + Math.random() * 0.05;
-    // lighting
-    for(let p = 0, i = 0; p < W * H; p++, i += 4){
-      if(winMask[p]) continue;
-      const L = light[p] * flick;
-      const amb = 0.42;
-      out[i]   = Math.min(255, out[i]   * (amb + L * 1.55));
-      out[i+1] = Math.min(255, out[i+1] * (amb + L * 1.12));
-      out[i+2] = Math.min(255, out[i+2] * (amb + L * 0.72));
-    }
-    // fire
-    for(let y = 0; y < GH; y++) for(let x = 0; x < GW; x++){
-      const v = fire[y * GW + x]; if(v < 4) continue;
-      const sx = GX + x, sy = GY + y;
-      if(sy < BY + 3 && (sx < BX + 2 || sx > BX + BW - 3)) continue;
-      set(out, sx, sy, PAL[v]);
-    }
-    drawLogs(out, t);
-    // embers
-    if(!reduce && Math.random() < 0.35) embers.push({ x: BX + 8 + Math.random() * 16, y: 66, vy: -0.4 - Math.random() * 0.4, life: 20 + Math.random() * 20 });
-    for(let k = embers.length - 1; k >= 0; k--){
-      const e = embers[k]; e.y += e.vy; e.x += (Math.random() - 0.5) * 0.6; e.life--;
-      if(e.life <= 0 || e.y < BY + 2){ embers.splice(k, 1); continue; }
-      set(out, e.x | 0, e.y | 0, e.life > 12 ? [255, 196, 90] : [214, 90, 30]);
-    }
-    // candle flames
-    [[69,18],[74,20],[122,19]].forEach(([x,y], n) => {
-      const h = 2 + ((t + n * 3) % 5 === 0 ? 1 : 0);
-      for(let j = 0; j < h; j++) set(out, x, y - 2 - j, j === 0 ? [255, 214, 120] : [255, 160, 60]);
-      if((t + n) % 7 < 3) set(out, x + 1, y - 3, [255, 180, 80]);
-    });
-    // snow
-    snow.forEach(f => {
-      if(!reduce){ f.y += f.s; f.w += 0.08; if(f.y > 52){ f.y = 11; f.x = 15 + Math.random() * 30; } }
-      const x = Math.round(f.x + Math.sin(f.w) * 0.8), y = f.y | 0;
-      if(x >= 15 && x < 45 && !(x === 29 || x === 30) && !(y === 30 || y === 31)) set(out, x, y, [236, 242, 250]);
-    });
-    ctx.putImageData(img, 0, 0);
-    if(!reduce) stepFire();
-    t++;
-  }
-  frame();
-  if(!reduce){
-    let last = 0, visible = true;
-    if('IntersectionObserver' in window){ new IntersectionObserver(es => { visible = es[0].isIntersecting; }).observe(cv); }
-    (function loop(ts){
-      requestAnimationFrame(loop);
-      if(!visible || document.hidden || ts - last < 55) return;
-      last = ts; frame();
-    })(0);
-  }
-})();
-</script>
+<script type="importmap">{"imports":{"three":"./three.module.min.js"}}</script>
+<script type="module" src="home3d.js"></script>
+<script type="module" src="band3d.js"></script>
 </body>
 </html>
