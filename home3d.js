@@ -37,12 +37,19 @@ function boot(){
 
   // ---------- floor: planks ----------
   const plankGeo = new THREE.BoxGeometry(.56, .12, 9);
-  const plankMat = std(0xffffff, { roughness: .8 });
+  const grain = canvasTex(256, 2048, (x, w, h) => {
+    x.fillStyle = '#ffffff'; x.fillRect(0, 0, w, h);
+    for(let i = 0; i < 90; i++){ const gx = rnd() * w, a = .04 + rnd() * .12; x.strokeStyle = `rgba(40,20,8,${a})`; x.lineWidth = .6 + rnd() * 2.2; x.beginPath(); x.moveTo(gx, 0); for(let y = 0; y <= h; y += 64) x.lineTo(gx + Math.sin(y / (180 + rnd() * 160) + i) * (4 + rnd() * 10), y); x.stroke(); }
+    for(let i = 0; i < 7; i++){ const kx = rnd() * w, ky = rnd() * h; for(let r = 3; r < 22; r += 3){ x.strokeStyle = `rgba(50,25,10,${.25 - r * .008})`; x.lineWidth = 1; x.beginPath(); x.ellipse(kx, ky, r * .6, r * 1.6, 0, 0, 7); x.stroke(); } }
+    for(let y = 0; y < h; y += 512 + rnd() * 300){ x.fillStyle = 'rgba(20,10,4,.55)'; x.fillRect(0, y, w, 3); }
+  });
+  grain.wrapS = grain.wrapT = THREE.RepeatWrapping; grain.anisotropy = 8;
+  const plankMat = std(0xffffff, { roughness: .52, map: grain, bumpMap: grain, bumpScale: .6 });
   const planks = new THREE.InstancedMesh(plankGeo, plankMat, 24);
   const col = new THREE.Color(), mtx = new THREE.Matrix4();
   for(let i = 0; i < 24; i++){
     mtx.makeTranslation(-6.6 + i * .58, -.06, .5); planks.setMatrixAt(i, mtx);
-    col.setHSL(.07, .42, .2 + rnd() * .06); planks.setColorAt(i, col);
+    col.setHSL(.065 + rnd() * .015, .4 + rnd() * .1, .22 + rnd() * .07); planks.setColorAt(i, col);
   }
   planks.receiveShadow = true; scene.add(planks);
 
@@ -71,8 +78,14 @@ function boot(){
   box(13, .08, .2, std(0x5a3a26), 0, 1.42, -2.92);
 
   // ---------- fireplace ----------
-  const brick = new THREE.BoxGeometry(.4, .19, .36);
-  const brickMat = std(0xffffff, { roughness: .95 });
+  const brick = new THREE.BoxGeometry(.395, .182, .36);
+  const brickTex = canvasTex(256, 128, (x, w, h) => {
+    x.fillStyle = '#ffffff'; x.fillRect(0, 0, w, h);
+    for(let i = 0; i < 2600; i++){ const v = rnd(); x.fillStyle = v < .55 ? `rgba(60,30,20,${rnd() * .22})` : `rgba(255,235,210,${rnd() * .18})`; x.fillRect(rnd() * w, rnd() * h, 1 + rnd() * 2.5, 1 + rnd() * 2.5); }
+    for(let i = 0; i < 18; i++){ x.fillStyle = `rgba(25,12,8,${.15 + rnd() * .25})`; x.beginPath(); x.arc(rnd() * w, rnd() * h, 1 + rnd() * 3, 0, 7); x.fill(); }
+    const e = x.createLinearGradient(0, 0, 0, h); e.addColorStop(0, 'rgba(0,0,0,.25)'); e.addColorStop(.12, 'rgba(0,0,0,0)'); e.addColorStop(.88, 'rgba(0,0,0,0)'); e.addColorStop(1, 'rgba(0,0,0,.3)'); x.fillStyle = e; x.fillRect(0, 0, w, h);
+  });
+  const brickMat = std(0xffffff, { roughness: .93, map: brickTex, bumpMap: brickTex, bumpScale: 2.2 });
   const bricks = [];
   for(let row = 0; row < 22; row++){
     const y = .36 + row * .2, off = row % 2 ? .21 : 0;
@@ -86,15 +99,17 @@ function boot(){
   const brickInst = new THREE.InstancedMesh(brick, brickMat, bricks.length);
   bricks.forEach(([x, y], i) => {
     mtx.makeTranslation(x, y, -2.78); brickInst.setMatrixAt(i, mtx);
-    col.setHSL(.025 + rnd() * .02, .55, .27 + rnd() * .07); brickInst.setColorAt(i, col);
+    const soot = Math.max(0, 1 - Math.hypot(x / 1.6, (y - 2.9) / 1.1)) * .55 + (Math.abs(x) < 1.4 && y < 2.9 ? .12 : 0);
+    col.setHSL(.02 + rnd() * .03, .28 + rnd() * .14, (.25 + rnd() * .08 + (rnd() < .08 ? -.07 : 0)) * (1 - soot)); brickInst.setColorAt(i, col);
   });
   brickInst.castShadow = brickInst.receiveShadow = true; scene.add(brickInst);
-  box(4.6, 4.5, .2, std(0x3a2219), 0, 2.45, -2.98);             // mortar backing
+  box(4.6, 4.5, .2, std(0x6b5d52, { roughness: 1 }), 0, 2.45, -2.98);             // mortar backing
   // firebox
-  box(2.3, 2.3, .6, std(0x120a07, { roughness: 1 }), 0, 1.4, -3.0);
+  const fbTex = canvasTex(256, 256, (x, w, h) => { x.fillStyle = '#2a211c'; x.fillRect(0, 0, w, h); for(let i = 0; i < 4000; i++){ x.fillStyle = `rgba(0,0,0,${rnd() * .35})`; x.fillRect(rnd() * w, rnd() * h, 2, 2); } const g = x.createRadialGradient(w / 2, h, 10, w / 2, h * .7, w * .7); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,0,0,.85)'); x.fillStyle = g; x.fillRect(0, 0, w, h); });
+  box(2.3, 2.3, .6, std(0xffffff, { roughness: 1, map: fbTex }), 0, 1.4, -3.0);
   box(2.3, .1, .9, std(0x1c120d), 0, .32, -2.75);
   // stone jambs + lintel
-  const stone = std(0x8a7f72, { roughness: .85 });
+  const stone = std(0x5f574f, { roughness: .9, map: brickTex, bumpMap: brickTex, bumpScale: 1.2 });
   box(.18, 2.3, .42, stone, -1.2, 1.45, -2.72); box(.18, 2.3, .42, stone, 1.2, 1.45, -2.72);
   box(2.58, .2, .42, stone, 0, 2.66, -2.72);
   // hearth
@@ -105,11 +120,12 @@ function boot(){
 
   // garland
   const garland = new THREE.Group(); scene.add(garland);
+  const garlandMat = std(0x284a31, { roughness: .8, flatShading: true });
   for(let i = 0; i < 46; i++){
     const t = i / 45, x = -2.6 + t * 5.2, y = 4.4 - Math.sin(t * Math.PI * 4) ** 2 * .22;
-    box(.16, .12, .12, std(0x2f5a3a), x, y, -2.2, garland);
-    if(i % 4 === 1) box(.07, .07, .07, std(0xc23b2f, { emissive: 0x401008 }), x, y - .1, -2.15, garland);
-    if(i % 6 === 3) box(.07, .07, .07, std(0xe3b34a, { emissive: 0x302008 }), x, y - .1, -2.15, garland);
+    for(let k = 0; k < 3; k++){ const lf = new THREE.Mesh(new THREE.IcosahedronGeometry(.075 + rnd() * .03, 0), garlandMat); lf.position.set(x + (rnd() - .5) * .1, y + (rnd() - .5) * .07, -2.2 + (rnd() - .5) * .08); lf.rotation.set(rnd() * 3, rnd() * 3, 0); lf.castShadow = true; garland.add(lf); }
+    if(i % 4 === 1){ const b = new THREE.Mesh(new THREE.SphereGeometry(.04, 12, 8), std(0xa8322a, { roughness: .35 })); b.position.set(x, y - .1, -2.14); garland.add(b); }
+    if(i % 6 === 3){ const b = new THREE.Mesh(new THREE.SphereGeometry(.045, 12, 8), std(0xc89a45, { roughness: .25, metalness: .6 })); b.position.set(x, y - .1, -2.14); garland.add(b); }
   }
 
   // painting
@@ -128,7 +144,7 @@ function boot(){
   box(.6, .6, .3, std(0x4e2f1a), .1, 5.05, -2.62);
   const face = new THREE.Mesh(new THREE.CircleGeometry(.22, 24), std(0xe9dcbf)); face.position.set(.1, 5.07, -2.46); scene.add(face);
   box(.36, .3, .36, std(0x9a5a3a), 1.3, 4.9, -2.62);
-  for(let i = 0; i < 9; i++) box(.12, .12, .12, std(0x5c8a43), 1.3 + (rnd() - .5) * .35, 5.1 + rnd() * .3, -2.62 + (rnd() - .5) * .3);
+  for(let i = 0; i < 16; i++){ const lf = new THREE.Mesh(new THREE.IcosahedronGeometry(.08 + rnd() * .04, 0), std(0x4a7a3a, { roughness: .8, flatShading: true })); lf.position.set(1.3 + (rnd() - .5) * .4, 5.12 + rnd() * .35, -2.62 + (rnd() - .5) * .35); lf.castShadow = true; scene.add(lf); }
 
   // candles (emissive flames)
   const candleFlames = [];
@@ -216,11 +232,11 @@ function boot(){
   }
 
   // ---------- lights ----------
-  scene.add(new THREE.HemisphereLight(0x6a4a3a, 0x0c0604, .5));
+  scene.add(new THREE.HemisphereLight(0x6e5444, 0x0c0705, .55));
   if(SHOW_WINDOW){ const moon = new THREE.DirectionalLight(0x7d93c4, .55); moon.position.set(-12, 6, 0); moon.target.position.set(0, 0, 0); scene.add(moon, moon.target); }
-  const fireLight = new THREE.PointLight(0xff7a2a, 16, 16, 1.6);
+  const fireLight = new THREE.PointLight(0xff9445, 15, 16, 1.6);
   fireLight.position.set(0, 1.7, -1.6);
-  fireLight.castShadow = !small; fireLight.shadow.mapSize.set(512, 512); fireLight.shadow.bias = -.004; fireLight.shadow.radius = 4;
+  fireLight.castShadow = !small; fireLight.shadow.mapSize.set(1024, 1024); fireLight.shadow.bias = -.003; fireLight.shadow.radius = 7;
   scene.add(fireLight);
   const glowFill = new THREE.PointLight(0xff9a50, 3, 8, 2); glowFill.position.set(0, .9, -.6); scene.add(glowFill);
 
@@ -285,6 +301,17 @@ function boot(){
     const m = new THREE.Mesh(new THREE.PlaneGeometry(w, 2.15), flameMat(sd, pw, tg));
     m.position.set(0, .46 + 2.15 / 2, z); m.renderOrder = 5; scene.add(m); flames.push(m);
   });
+  // thin smoke curling up into the flue
+  const smokeMat = new THREE.ShaderMaterial({
+    transparent: true, depthWrite: false,
+    uniforms: { uTime: { value: 0 } },
+    vertexShader: `varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
+    fragmentShader: NOISE + `uniform float uTime; varying vec2 vUv;
+      void main(){ vec2 uv = vUv; float n = fbm(vec3(uv.x * 3.0, uv.y * 2.2 - uTime * .35, uTime * .1));
+        float cx = abs(uv.x - .5) * 2.; float m = smoothstep(.15, .6, n + .35 - cx * .9) * smoothstep(0., .35, uv.y) * smoothstep(1., .6, uv.y);
+        gl_FragColor = vec4(vec3(.16, .14, .13), m * .28); }`
+  });
+  const smoke = new THREE.Mesh(new THREE.PlaneGeometry(1.4, 1.3), smokeMat); smoke.position.set(0, 2.0, -2.9); smoke.renderOrder = 4; scene.add(smoke);
   // glowing coal bed under the logs
   const coalMat = new THREE.ShaderMaterial({
     transparent: true, depthWrite: false,
@@ -324,6 +351,7 @@ function boot(){
   let flare = 0;
   function updateFire(dt, t){
     flames.forEach(m => { m.material.uniforms.uTime.value = t; m.material.uniforms.uFlare.value = flare; });
+    smokeMat.uniforms.uTime.value = t;
     coalMat.uniforms.uTime.value = t;
     for(let i = 0; i < N; i++){
       const p = fp[i];
