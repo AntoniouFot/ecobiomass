@@ -766,6 +766,63 @@ footer .legal-links{ border-top-color: rgba(255,255,255,.14); }
   .mt-table td[data-label="Συσκευασία"]{ text-align: right; }
   .mt-icon{ width: 76px; margin-right: 12px; }
 }
+
+/* ===== Προϊόντα: πιο δυνατή σελίδα ===== */
+.band-btn{
+  font: inherit; font-family: var(--f-body); font-weight: 600; font-size: 1rem; cursor: pointer;
+  padding: 14px 26px; border-radius: 8px; border: 1px solid rgba(247,241,229,.45); background: transparent; color: var(--cream);
+  transition: background .2s ease, color .2s ease, border-color .2s ease;
+}
+.band-btn:hover{ background: rgba(247,241,229,.1); border-color: var(--cream); }
+.band-btn:focus-visible{ outline: 2px solid var(--cream); outline-offset: 3px; }
+
+/* τα δύο βασικά προϊόντα ως μεγάλες ενότητες, εναλλάξ */
+.products-grid > .product-card[data-nav="proion-1"], .products-grid > .product-card[data-nav="proion-2"]{
+  grid-column: 1 / -1; display:grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: stretch;
+  border-radius: 18px;
+}
+.product-card[data-nav="proion-2"]{ grid-template-columns: minmax(0, 5fr) minmax(0, 7fr) !important; }
+.product-card[data-nav="proion-2"] .product-media{ order: 2; }
+.product-card[data-nav="proion-1"] .product-media, .product-card[data-nav="proion-2"] .product-media{ aspect-ratio: auto; min-height: clamp(320px, 42vw, 520px); height: 100%; }
+.product-card[data-nav="proion-1"] .product-media > *, .product-card[data-nav="proion-2"] .product-media > *{ height: 100%; }
+.product-card[data-nav="proion-1"] .product-card-body, .product-card[data-nav="proion-2"] .product-card-body{
+  padding: clamp(28px, 4vw, 56px); justify-content: center; gap: 14px;
+}
+.product-card[data-nav="proion-1"] h3, .product-card[data-nav="proion-2"] h3{ font-size: clamp(2rem, 3.4vw, 3rem); line-height: 1.02; letter-spacing: -0.03em; font-weight: 800; }
+.product-card[data-nav="proion-1"] .product-card-body p, .product-card[data-nav="proion-2"] .product-card-body p{ font-size: 1.1rem; max-width: 34ch; }
+.product-card[data-nav="proion-1"] .product-card-body p.price, .product-card[data-nav="proion-2"] .product-card-body p.price{ font-size: clamp(2rem, 3vw, 2.6rem); border-top: none; padding-top: 6px; margin-top: 4px; }
+.product-card[data-nav="proion-1"] .card-link, .product-card[data-nav="proion-2"] .card-link{ align-self: flex-start; padding: 14px 28px; background: var(--forest); color: #fff; border-color: var(--forest); font-size: 1rem; }
+.product-card[data-nav="proion-1"]:hover .card-link, .product-card[data-nav="proion-2"]:hover .card-link{ background: var(--forest-hi); }
+.products-grid{ row-gap: 28px; }
+@media (max-width: 820px){
+  .products-grid > .product-card[data-nav="proion-1"], .products-grid > .product-card[data-nav="proion-2"]{ grid-template-columns: 1fr !important; }
+  .product-card[data-nav="proion-2"] .product-media{ order: 0; }
+  .product-card[data-nav="proion-1"] .product-media, .product-card[data-nav="proion-2"] .product-media{ min-height: 0; aspect-ratio: 4 / 3; }
+  .product-card[data-nav="proion-1"] .card-link, .product-card[data-nav="proion-2"] .card-link{ align-self: stretch; }
+}
+
+/* ζώνη «Παλέτες με μεταφορά» */
+.mt-band{ background: var(--forest); color: var(--cream); }
+.mt-band-inner{
+  max-width: var(--wrap); margin: 0 auto; padding: clamp(56px, 9vh, 96px) var(--gut);
+  display:grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "head head" "prices btn"; gap: 36px 40px; align-items: end;
+}
+.mt-band-head{ grid-area: head; }
+.view:not(#view-home) .mt-band h2{ margin: 0 0 10px; color: var(--cream); font-family: var(--f-head); font-weight: 800; font-size: clamp(2.2rem, 5vw, 3.8rem); line-height: 1; letter-spacing: -0.03em; }
+.mt-band-head p{ margin: 0; color: #c9d6c4; font-size: 1.1rem; }
+.mt-band-prices{ grid-area: prices; display:flex; flex-wrap: wrap; margin: 0; border-top: 1px solid rgba(247,241,229,.25); }
+.mt-band-prices > div{ flex: 1 1 160px; padding: 18px 28px 0 0; }
+.mt-band-prices > div + div{ padding-left: 28px; border-left: 1px solid rgba(247,241,229,.18); }
+.mt-band-prices dt{ font-size: .95rem; color: #c9d6c4; margin-bottom: 4px; }
+.mt-band-prices dd{ margin: 0; font-family: var(--f-head); font-weight: 800; font-size: clamp(1.8rem, 3vw, 2.4rem); color: var(--cream); font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+.band-btn-light{ grid-area: btn; background: var(--cream); color: var(--forest-deep); border-color: var(--cream); }
+.band-btn-light:hover{ background: #fff; color: var(--forest-deep); }
+@media (max-width: 820px){
+  .mt-band-inner{ grid-template-columns: 1fr; grid-template-areas: "head" "prices" "btn"; }
+  .mt-band-prices > div{ flex-basis: 100%; padding: 14px 0 0; display:flex; justify-content: space-between; align-items: baseline; border-left: none !important; padding-left: 0 !important; }
+  .mt-band-prices > div + div{ border-top: 1px solid rgba(247,241,229,.14); margin-top: 14px; }
+  .band-btn-light{ justify-self: stretch; }
+}
 </style>
 </head>
 <body>
@@ -900,8 +957,21 @@ footer .legal-links{ border-top-color: rgba(255,255,255,.14); }
       </button>
 
     </div>
-    <p class="mt-link-row"><button class="back-link" data-nav="metafora">Δείτε τις παλέτες με μεταφορά</button></p>
   </main>
+  <section class="mt-band" aria-labelledby="mtBandTitle">
+    <div class="mt-band-inner">
+      <div class="mt-band-head">
+        <h2 id="mtBandTitle">Παλέτες με μεταφορά</h2>
+        <p>Η τελική τιμή περιλαμβάνει το προϊόν και τη μεταφορά.</p>
+      </div>
+      <dl class="mt-band-prices">
+        <div><dt>240 kg</dt><dd>145,00 €</dd></div>
+        <div><dt>480 kg</dt><dd>240,00 €</dd></div>
+        <div><dt>960 kg</dt><dd>440,00 €</dd></div>
+      </dl>
+      <button class="band-btn band-btn-light" data-nav="metafora">Δείτε τις τιμές με μεταφορά</button>
+    </div>
+  </section>
 </div>
 
 <div class="view" id="view-proion-1">
