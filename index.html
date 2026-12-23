@@ -685,6 +685,52 @@ footer .legal-links{ border-top-color: rgba(255,255,255,.14); }
 .order-steps li{ margin: 0 0 6px; line-height: 1.55; color: var(--g-ink-2); }
 .order-steps li::marker{ color: var(--forest); font-weight: 700; }
 .order-steps p{ margin: 0; font-size: .93rem; line-height: 1.6; color: var(--g-mute); }
+
+/* ===== Bulk με εικονίδια + βελτιώσεις ποιότητας ===== */
+.products-grid.bulk-grid .product-card{
+  grid-template-columns: 128px minmax(0,1.15fr) minmax(0,1.6fr) auto auto;
+  grid-template-areas: "thumb fig det price link" "thumb name det price link";
+  row-gap: 2px; padding: 16px 24px;
+}
+.bulk-card .product-media{
+  display:block; grid-area: thumb; align-self: center; width: 128px; aspect-ratio: 4 / 3;
+  border-radius: 10px; overflow: hidden; border: 1px solid var(--sage-line); background: var(--sage-soft);
+}
+.bulk-card .product-media .product-thumb{ width:100%; height:100%; display:block; }
+.product-card-body p.bulk-figure{ grid-area: fig; align-self: end; font-size: 1.55rem; line-height: 1.1; }
+.bulk-card .product-card-body h3{ grid-area: name; align-self: start; font-size: .95rem; font-weight: 600; color: var(--g-ink-2); }
+.bulk-card .product-card-body p:not(.price):not(.bulk-figure){ grid-area: det; }
+.bulk-card .product-card-body p.price{ grid-area: price; }
+.bulk-card .card-link{ grid-area: link; }
+@media (max-width: 960px){
+  .products-grid.bulk-grid .product-card{
+    grid-template-columns: 96px minmax(0,1fr) auto;
+    grid-template-areas: "thumb fig price" "thumb name price" "det det det" "link link link";
+    column-gap: 14px; row-gap: 4px; padding: 16px;
+  }
+  .bulk-card .product-media{ width: 96px; }
+  .bulk-card .product-card-body p:not(.price):not(.bulk-figure){ margin-top: 8px; }
+  .bulk-card .card-link{ grid-area: link; grid-column: 1 / -1; justify-self: stretch; text-align: center; margin-top: 10px; }
+  .bulk-card .product-card-body p:not(.price):not(.bulk-figure){ grid-column: 1 / -1; }
+}
+
+/* αριθμοί που ευθυγραμμίζονται */
+.price, .price-lg, .bulk-figure, .ol-price, .ol-kg, #orderTotal, .stepper input{ font-variant-numeric: tabular-nums; }
+
+/* πλαίσια με ολόκληρο περίγραμμα αντί για μπάρα στη μία πλευρά */
+.order-steps{ border: 1px solid var(--sage); border-radius: 14px; background: var(--sage-soft); }
+.view:not(#view-home) .safety-list li{ border: 1px solid var(--sage-line) !important; border-radius: 10px !important; }
+.view:not(#view-home) .compare-card:first-child, .view:not(#view-home) .compare-card:last-child{ border-top: 1px solid var(--sage-line); }
+.view:not(#view-home) .compare-card:first-child{ border-color: var(--forest); }
+
+/* αγγίγματα στο κινητό: τουλάχιστον 44px */
+.stepper .step{ width: 44px; height: 44px; }
+.stepper input{ height: 44px; }
+
+/* επιλογή κειμένου και κέρσορας στα χρώματα του site */
+.view:not(#view-home) ::selection{ background: var(--forest); color: var(--cream); }
+.order-form input{ caret-color: var(--forest); }
+.order-form input::placeholder{ color: var(--g-mute); }
 </style>
 </head>
 <body>
@@ -730,7 +776,7 @@ footer .legal-links{ border-top-color: rgba(255,255,255,.14); }
         <div class="product-card-body">
           <h3>Μπρικέτα <span class="card-brand">Easy-Break™</span></h3>
           <p>Συμπαγές καύσιμο βιομάζας που χρησιμοποιείται ολόκληρο ή σπασμένο σε τμήματα.</p>
-          <p class="price">3,60 € <span class="price-note">τιμή εργοστασίου, με ΦΠΑ</span></p>
+          <p class="price">3,60 € <span class="price-note">με ΦΠΑ</span></p>
           <span class="card-link">Δείτε το προϊόν</span>
         </div>
       </button>
@@ -740,7 +786,7 @@ footer .legal-links{ border-top-color: rgba(255,255,255,.14); }
         <div class="product-card-body">
           <h3>Πυρόδισκοι™</h3>
           <p>Μικρές, δοσομετρημένες μονάδες καυσίμου για σταδιακή τροφοδοσία.</p>
-          <p class="price">2,70 € <span class="price-note">τιμή εργοστασίου, με ΦΠΑ</span></p>
+          <p class="price">2,70 € <span class="price-note">με ΦΠΑ</span></p>
           <span class="card-link">Δείτε το προϊόν</span>
         </div>
       </button>
@@ -779,7 +825,7 @@ footer .legal-links{ border-top-color: rgba(255,255,255,.14); }
           <h3>Μπρικέτα <span class="card-brand">Easy-Break™</span> (Bulk)</h3>
           <p class="bulk-figure">32 kg</p>
           <p>4 πακέτα των 8 kg<br>Παραλαβή από το κατάστημα</p>
-          <p class="price">13,00 € <span class="price-note">τιμή εργοστασίου, με ΦΠΑ</span></p>
+          <p class="price">16,00 € <span class="price-note">με ΦΠΑ</span></p>
           <span class="card-link">Δείτε το προϊόν</span>
         </div>
       </button>
@@ -789,8 +835,8 @@ footer .legal-links{ border-top-color: rgba(255,255,255,.14); }
         <div class="product-card-body">
           <h3>Μπρικέτα <span class="card-brand">Easy-Break™</span> (Bulk)</h3>
           <p class="bulk-figure">240 kg</p>
-          <p>Παλέτα, 30 πακέτα των 8 kg<br>Παράδοση στο πεζοδρόμιο, κατόπιν συνεννόησης</p>
-          <p class="price">120,00 € <span class="price-note">τιμή εργοστασίου, με ΦΠΑ</span></p>
+          <p>Παλέτα, 30 πακέτα των 8 kg<br>Παραλαβή από το εργοστάσιο</p>
+          <p class="price">110,00 € <span class="price-note">με ΦΠΑ</span></p>
           <span class="card-link">Δείτε το προϊόν</span>
         </div>
       </button>
@@ -800,8 +846,8 @@ footer .legal-links{ border-top-color: rgba(255,255,255,.14); }
         <div class="product-card-body">
           <h3>Μπρικέτα <span class="card-brand">Easy-Break™</span> (Bulk)</h3>
           <p class="bulk-figure">480 kg</p>
-          <p>Παλέτα, 60 πακέτα των 8 kg<br>Παράδοση στο πεζοδρόμιο, κατόπιν συνεννόησης</p>
-          <p class="price">220,00 € <span class="price-note">τιμή εργοστασίου, με ΦΠΑ</span></p>
+          <p>Παλέτα, 60 πακέτα των 8 kg<br>Παραλαβή από το εργοστάσιο</p>
+          <p class="price">205,00 € <span class="price-note">με ΦΠΑ</span></p>
           <span class="card-link">Δείτε το προϊόν</span>
         </div>
       </button>
@@ -811,8 +857,8 @@ footer .legal-links{ border-top-color: rgba(255,255,255,.14); }
         <div class="product-card-body">
           <h3>Μπρικέτα <span class="card-brand">Easy-Break™</span> (Bulk)</h3>
           <p class="bulk-figure">960 kg</p>
-          <p>Παλέτα, 120 πακέτα των 8 kg<br>Παράδοση στο πεζοδρόμιο, κατόπιν συνεννόησης</p>
-          <p class="price">380,00 € <span class="price-note">τιμή εργοστασίου, με ΦΠΑ</span></p>
+          <p>Παλέτα, 120 πακέτα των 8 kg<br>Παραλαβή από το εργοστάσιο</p>
+          <p class="price">380,00 € <span class="price-note">με ΦΠΑ</span></p>
           <span class="card-link">Δείτε το προϊόν</span>
         </div>
       </button>
@@ -830,7 +876,7 @@ footer .legal-links{ border-top-color: rgba(255,255,255,.14); }
     </div>
     <h1>Μπρικέτα ελεγχόμενης διάσπασης</h1>
     <p class="price price-lg">3,60 €</p>
-    <p class="price-note-lg">Τιμή εργοστασίου, με ΦΠΑ.</p>
+    <p class="price-note-lg">Τιμή με ΦΠΑ.</p>
     <p class="sku">Κωδικός προϊόντος: 5984</p>
 
     <p class="lede">Σπάστε. Προσθέστε. Ρυθμίστε τη φωτιά.</p>
@@ -910,7 +956,7 @@ footer .legal-links{ border-top-color: rgba(255,255,255,.14); }
     <h1>Πυρόδισκοι™</h1>
     <p class="tagline">Δοσομετρημένη φωτιά</p>
     <p class="price price-lg">2,70 €</p>
-    <p class="price-note-lg">Τιμή εργοστασίου, με ΦΠΑ.</p>
+    <p class="price-note-lg">Τιμή με ΦΠΑ.</p>
     <p class="sku">Κωδικός προϊόντος: 5985</p>
 
     <p class="lede">Η φωτιά σε μικρότερες, ελεγχόμενες δόσεις.</p>
@@ -1011,8 +1057,8 @@ footer .legal-links{ border-top-color: rgba(255,255,255,.14); }
     </div>
     <h1>Μπρικέτα <span style="white-space:nowrap">Easy-Break™</span> (Bulk)</h1>
     <p class="tagline">32 kg – 4 πακέτα</p>
-    <p class="price price-lg">13,00 €</p>
-    <p class="price-note-lg">Τιμή εργοστασίου, με ΦΠΑ.</p>
+    <p class="price price-lg">16,00 €</p>
+    <p class="price-note-lg">Τιμή με ΦΠΑ.</p>
 
     <div class="spec-section">
       <h2>Στοιχεία παραγγελίας</h2>
@@ -1040,8 +1086,8 @@ footer .legal-links{ border-top-color: rgba(255,255,255,.14); }
     </div>
     <h1>Μπρικέτα <span style="white-space:nowrap">Easy-Break™</span> (Bulk)</h1>
     <p class="tagline">240 kg – Παλέτα – 30 πακέτα</p>
-    <p class="price price-lg">120,00 €</p>
-    <p class="price-note-lg">Τιμή εργοστασίου, με ΦΠΑ. Η παράδοση και το κόστος μεταφοράς ορίζονται κατόπιν συνεννόησης.</p>
+    <p class="price price-lg">110,00 €</p>
+    <p class="price-note-lg">Τιμή με ΦΠΑ.</p>
 
     <div class="spec-section">
       <h2>Στοιχεία παραγγελίας</h2>
@@ -1050,8 +1096,7 @@ footer .legal-links{ border-top-color: rgba(255,255,255,.14); }
         <div class="spec-row"><dt>Συσκευασία</dt><dd>Παλέτα – 30 πακέτα των 8 kg</dd></div>
         <div class="spec-row"><dt>Συνολικό βάρος</dt><dd>240 kg</dd></div>
         <div class="spec-row"><dt>Διαστάσεις πακέτου</dt><dd>32 × 31 × 10 cm</dd></div>
-        <div class="spec-row"><dt>Παράδοση</dt><dd>Στο πεζοδρόμιο, κατόπιν συνεννόησης</dd></div>
-        <div class="spec-row"><dt>Κόστος μεταφοράς</dt><dd>Κατόπιν συνεννόησης</dd></div>
+        <div class="spec-row"><dt>Παραλαβή</dt><dd>Από το εργοστάσιο</dd></div>
       </dl>
     </div>
 
@@ -1070,8 +1115,8 @@ footer .legal-links{ border-top-color: rgba(255,255,255,.14); }
     </div>
     <h1>Μπρικέτα <span style="white-space:nowrap">Easy-Break™</span> (Bulk)</h1>
     <p class="tagline">480 kg – Παλέτα – 60 πακέτα</p>
-    <p class="price price-lg">220,00 €</p>
-    <p class="price-note-lg">Τιμή εργοστασίου, με ΦΠΑ. Η παράδοση και το κόστος μεταφοράς ορίζονται κατόπιν συνεννόησης.</p>
+    <p class="price price-lg">205,00 €</p>
+    <p class="price-note-lg">Τιμή με ΦΠΑ.</p>
 
     <div class="spec-section">
       <h2>Στοιχεία παραγγελίας</h2>
@@ -1080,8 +1125,7 @@ footer .legal-links{ border-top-color: rgba(255,255,255,.14); }
         <div class="spec-row"><dt>Συσκευασία</dt><dd>Παλέτα – 60 πακέτα των 8 kg</dd></div>
         <div class="spec-row"><dt>Συνολικό βάρος</dt><dd>480 kg</dd></div>
         <div class="spec-row"><dt>Διαστάσεις πακέτου</dt><dd>32 × 31 × 10 cm</dd></div>
-        <div class="spec-row"><dt>Παράδοση</dt><dd>Στο πεζοδρόμιο, κατόπιν συνεννόησης</dd></div>
-        <div class="spec-row"><dt>Κόστος μεταφοράς</dt><dd>Κατόπιν συνεννόησης</dd></div>
+        <div class="spec-row"><dt>Παραλαβή</dt><dd>Από το εργοστάσιο</dd></div>
       </dl>
     </div>
 
@@ -1101,7 +1145,7 @@ footer .legal-links{ border-top-color: rgba(255,255,255,.14); }
     <h1>Μπρικέτα <span style="white-space:nowrap">Easy-Break™</span> (Bulk)</h1>
     <p class="tagline">960 kg – Παλέτα – 120 πακέτα</p>
     <p class="price price-lg">380,00 €</p>
-    <p class="price-note-lg">Τιμή εργοστασίου, με ΦΠΑ. Η παράδοση και το κόστος μεταφοράς ορίζονται κατόπιν συνεννόησης.</p>
+    <p class="price-note-lg">Τιμή με ΦΠΑ.</p>
 
     <div class="spec-section">
       <h2>Στοιχεία παραγγελίας</h2>
@@ -1110,8 +1154,7 @@ footer .legal-links{ border-top-color: rgba(255,255,255,.14); }
         <div class="spec-row"><dt>Συσκευασία</dt><dd>Παλέτα – 120 πακέτα των 8 kg</dd></div>
         <div class="spec-row"><dt>Συνολικό βάρος</dt><dd>960 kg</dd></div>
         <div class="spec-row"><dt>Διαστάσεις πακέτου</dt><dd>32 × 31 × 10 cm</dd></div>
-        <div class="spec-row"><dt>Παράδοση</dt><dd>Στο πεζοδρόμιο, κατόπιν συνεννόησης</dd></div>
-        <div class="spec-row"><dt>Κόστος μεταφοράς</dt><dd>Κατόπιν συνεννόησης</dd></div>
+        <div class="spec-row"><dt>Παραλαβή</dt><dd>Από το εργοστάσιο</dd></div>
       </dl>
     </div>
 
@@ -1132,10 +1175,10 @@ footer .legal-links{ border-top-color: rgba(255,255,255,.14); }
         <li>Συμπληρώνετε το ονοματεπώνυμο, το τηλέφωνο, τη διεύθυνση και τον ΤΚ σας.</li>
         <li>Γράφετε την ποσότητα που θέλετε από κάθε προϊόν. Το σύνολο υπολογίζεται αυτόματα.</li>
         <li>Πατάτε «Υποβολή παραγγελίας». Η παραγγελία σας έρχεται σε εμάς με email.</li>
-        <li>Σας καλούμε τηλεφωνικά για να επιβεβαιώσουμε τη διαθεσιμότητα και να κανονίσουμε την παραλαβή ή την παράδοση.</li>
+        <li>Σας καλούμε τηλεφωνικά για να επιβεβαιώσουμε τη διαθεσιμότητα και να κανονίσουμε την παραλαβή.</li>
         <li>Η αγορά ολοκληρώνεται μόνο όταν την επιβεβαιώσουμε μαζί σας.</li>
       </ol>
-      <p>Τα πακέτα παραλαμβάνονται από το κατάστημα, Αγίου Γεωργίου 100, Κορωπί (Δευτέρα – Σάββατο, 08:00 – 20:00). Οι παλέτες παραδίδονται στο πεζοδρόμιο, κατόπιν συνεννόησης. Το κόστος μεταφοράς ορίζεται επίσης κατόπιν συνεννόησης.</p>
+      <p>Τα πακέτα παραλαμβάνονται από το κατάστημα, Αγίου Γεωργίου 100, Κορωπί (Δευτέρα – Σάββατο, 08:00 – 20:00). Οι παλέτες παραλαμβάνονται από το εργοστάσιο.</p>
     </section>
 
     <form id="orderForm" class="order-form" novalidate>
@@ -1165,7 +1208,7 @@ footer .legal-links{ border-top-color: rgba(255,255,255,.14); }
         <legend>Προϊόντα</legend>
         <div class="order-lines" id="orderLines"></div>
         <div class="order-total">
-          <span>Σύνολο<small>Τιμές εργοστασίου με ΦΠΑ, χωρίς μεταφορικά</small></span>
+          <span>Σύνολο<small>Τιμές με ΦΠΑ</small></span>
           <strong id="orderTotal">0,00 €</strong>
         </div>
       </fieldset>
@@ -1216,7 +1259,7 @@ footer .legal-links{ border-top-color: rgba(255,255,255,.14); }
   <main class="product-main legal-main">
     <button class="back-link" data-nav="home">← Πίσω στην αρχική</button>
     <h1>Όροι χρήσης &amp; αγορών</h1>
-    <p class="legal-updated">Τελευταία ενημέρωση: 19 Δεκεμβρίου 2026</p>
+    <p class="legal-updated">Τελευταία ενημέρωση: 23 Δεκεμβρίου 2026</p>
 
     <h2>1. Στοιχεία πωλητή</h2>
     <p>Ο ιστότοπος ecobiomass.gr ανήκει στην εταιρεία «Municipal Solid Waste Green Energy Greece IKE» (διακριτικός τίτλος «MSW Green Energy Greece IKE»), με έδρα Αγίου Γεωργίου 100, Κορωπί Αττικής, ΑΦΜ 802191946, ΔΟΥ Κορωπίου, Αρ. ΓΕΜΗ 171800601000, τηλ. +30 698 108 1647, email alt.biomass@gmail.com (στο εξής «η Εταιρεία»).</p>
@@ -1225,16 +1268,16 @@ footer .legal-links{ border-top-color: rgba(255,255,255,.14); }
     <p>Η χρήση του ιστότοπου και η υποβολή παραγγελίας προϋποθέτουν την αποδοχή των παρόντων όρων. Η Εταιρεία μπορεί να τροποποιεί τους όρους· ισχύουν οι όροι που είναι αναρτημένοι κατά τον χρόνο της παραγγελίας.</p>
 
     <h2>3. Προϊόντα και τιμές</h2>
-    <p>Τα χαρακτηριστικά κάθε προϊόντος περιγράφονται στη σελίδα του. Οι φωτογραφίες και τα σχέδια είναι ενδεικτικά. Οι τιμές αναγράφονται σε ευρώ (€), περιλαμβάνουν ΦΠΑ και είναι τιμές εργοστασίου, δηλαδή για παραλαβή από τις εγκαταστάσεις της Εταιρείας. Η παράδοση και το κόστος μεταφοράς, όπου υπάρχουν, ορίζονται κατόπιν συνεννόησης με τον πελάτη, πριν από την επιβεβαίωση της παραγγελίας. Η Εταιρεία μπορεί να μεταβάλλει τις τιμές χωρίς προειδοποίηση· η μεταβολή δεν επηρεάζει παραγγελίες που έχουν ήδη επιβεβαιωθεί.</p>
+    <p>Τα χαρακτηριστικά κάθε προϊόντος περιγράφονται στη σελίδα του. Οι φωτογραφίες και τα σχέδια είναι ενδεικτικά. Οι τιμές αναγράφονται σε ευρώ (€) και περιλαμβάνουν ΦΠΑ. Η Εταιρεία μπορεί να μεταβάλλει τις τιμές χωρίς προειδοποίηση· η μεταβολή δεν επηρεάζει παραγγελίες που έχουν ήδη επιβεβαιωθεί.</p>
 
     <h2>4. Παραγγελίες</h2>
     <p>Οι παραγγελίες γίνονται μέσω της φόρμας «Αγορά» του ιστότοπου, τηλεφωνικά ή με email. Η υποβολή της φόρμας αποτελεί αίτημα παραγγελίας και όχι ολοκληρωμένη αγορά: η Εταιρεία επικοινωνεί τηλεφωνικά με τον πελάτη και η σύμβαση καταρτίζεται όταν η Εταιρεία επιβεβαιώσει την παραγγελία. Η Εταιρεία μπορεί να αρνηθεί ή να ακυρώσει παραγγελία σε περίπτωση μη διαθεσιμότητας ή προφανούς λάθους στην τιμή, ενημερώνοντας τον πελάτη και επιστρέφοντας τυχόν ποσό που έχει καταβληθεί.</p>
 
-    <h2>5. Παράδοση και παραλαβή</h2>
+    <h2>5. Παραλαβή</h2>
     <ul>
       <li>Τα προϊόντα σε πακέτα (Easy-Break™ 8 kg, Πυρόδισκοι™ 6 kg και Easy-Break™ Bulk 32 kg) παραλαμβάνονται μόνο από το κατάστημα της Εταιρείας, Αγίου Γεωργίου 100, Κορωπί Αττικής, Δευτέρα – Σάββατο, 08:00 – 20:00. Δεν αποστέλλονται.</li>
-      <li>Οι παραγγελίες σε παλέτα (240 kg, 480 kg, 960 kg) παραδίδονται στο πεζοδρόμιο, μπροστά στη διεύθυνση που έχει δηλώσει ο πελάτης, κατόπιν συνεννόησης για την ημερομηνία και το κόστος μεταφοράς. Η μεταφορά από το πεζοδρόμιο σε εσωτερικό χώρο δεν περιλαμβάνεται. Μπορούν επίσης να παραληφθούν από το κατάστημα, κατόπιν συνεννόησης.</li>
-      <li>Ο χρόνος παράδοσης συμφωνείται με τον πελάτη κατά την επιβεβαίωση της παραγγελίας.</li>
+      <li>Οι παραγγελίες σε παλέτα (240 kg, 480 kg, 960 kg) παραλαμβάνονται από το εργοστάσιο της Εταιρείας, κατόπιν συνεννόησης για την ημερομηνία παραλαβής. Δεν αποστέλλονται.</li>
+      <li>Ο χρόνος παραλαβής συμφωνείται με τον πελάτη κατά την επιβεβαίωση της παραγγελίας.</li>
     </ul>
 
     <h2>6. Υπαναχώρηση και επιστροφές</h2>
@@ -1287,13 +1330,13 @@ footer .legal-links{ border-top-color: rgba(255,255,255,.14); }
   <main class="product-main legal-main">
     <button class="back-link" data-nav="home">← Πίσω στην αρχική</button>
     <h1>Πολιτική απορρήτου</h1>
-    <p class="legal-updated">Τελευταία ενημέρωση: 19 Δεκεμβρίου 2026</p>
+    <p class="legal-updated">Τελευταία ενημέρωση: 23 Δεκεμβρίου 2026</p>
 
     <h2>1. Υπεύθυνος επεξεργασίας</h2>
     <p>Υπεύθυνος επεξεργασίας είναι η εταιρεία «Municipal Solid Waste Green Energy Greece IKE» (διακριτικός τίτλος «MSW Green Energy Greece IKE»), με έδρα Αγίου Γεωργίου 100, Κορωπί Αττικής, ΑΦΜ 802191946, ΔΟΥ Κορωπίου, Αρ. ΓΕΜΗ 171800601000, τηλ. +30 698 108 1647, email alt.biomass@gmail.com.</p>
 
     <h2>2. Ποια δεδομένα συλλέγουμε</h2>
-    <p>Συλλέγουμε μόνο τα δεδομένα που μας δίνετε όταν επικοινωνείτε μαζί μας ή κάνετε παραγγελία (π.χ. μέσω της φόρμας «Αγορά»): ονοματεπώνυμο, τηλέφωνο, email, διεύθυνση παράδοσης και, όπου χρειάζεται, στοιχεία τιμολόγησης (π.χ. ΑΦΜ).</p>
+    <p>Συλλέγουμε μόνο τα δεδομένα που μας δίνετε όταν επικοινωνείτε μαζί μας ή κάνετε παραγγελία (π.χ. μέσω της φόρμας «Αγορά»): ονοματεπώνυμο, τηλέφωνο, email, διεύθυνση και, όπου χρειάζεται, στοιχεία τιμολόγησης (π.χ. ΑΦΜ).</p>
 
     <h2>3. Για ποιο σκοπό</h2>
     <ul>
@@ -1303,7 +1346,7 @@ footer .legal-links{ border-top-color: rgba(255,255,255,.14); }
     <p>Δεν χρησιμοποιούμε τα δεδομένα σας για διαφήμιση και δεν τα πουλάμε σε τρίτους.</p>
 
     <h2>4. Σε ποιους τα διαβιβάζουμε</h2>
-    <p>Μόνο όσο είναι απαραίτητο: στη μεταφορική εταιρεία για την παράδοση, στον πάροχο πληρωμών για την ολοκλήρωση της πληρωμής, στον λογιστή μας και στις αρμόδιες αρχές όταν το προβλέπει ο νόμος. Τα στοιχεία της φόρμας «Αγορά» αποστέλλονται σε εμάς με email μέσω της υπηρεσίας Web3Forms (web3forms.com).</p>
+    <p>Μόνο όσο είναι απαραίτητο: στον πάροχο πληρωμών για την ολοκλήρωση της πληρωμής, στον λογιστή μας και στις αρμόδιες αρχές όταν το προβλέπει ο νόμος. Τα στοιχεία της φόρμας «Αγορά» αποστέλλονται σε εμάς με email μέσω της υπηρεσίας Web3Forms (web3forms.com).</p>
 
     <h2>5. Πόσο καιρό τα κρατάμε</h2>
     <p>Τα δεδομένα των παραγγελιών τηρούνται για όσο χρόνο απαιτεί η φορολογική νομοθεσία. Τα δεδομένα απλής επικοινωνίας διαγράφονται όταν δεν είναι πλέον απαραίτητα.</p>
@@ -1390,10 +1433,10 @@ footer .legal-links{ border-top-color: rgba(255,255,255,.14); }
   const PRODUCTS = [
     { id: 'eb8',  name: 'Μπρικέτα Easy-Break™',        detail: 'Πακέτο 8 kg, παραλαβή από το κατάστημα',                       unit: 'πακέτα',   kg: 8,   price: 3.60 },
     { id: 'py6',  name: 'Πυρόδισκοι™',                 detail: 'Πακέτο 6 kg, παραλαβή από το κατάστημα',                       unit: 'πακέτα',   kg: 6,   price: 2.70 },
-    { id: 'b32',  name: 'Easy-Break™ (Bulk) 32 kg',    detail: '4 πακέτα των 8 kg, παραλαβή από το κατάστημα',                 unit: 'σετ',      kg: 32,  price: 13.00 },
-    { id: 'p240', name: 'Παλέτα 240 kg',               detail: '30 πακέτα Easy-Break™, παράδοση στο πεζοδρόμιο κατόπιν συνεννόησης',  unit: 'παλέτες', kg: 240, price: 120.00 },
-    { id: 'p480', name: 'Παλέτα 480 kg',               detail: '60 πακέτα Easy-Break™, παράδοση στο πεζοδρόμιο κατόπιν συνεννόησης',  unit: 'παλέτες', kg: 480, price: 220.00 },
-    { id: 'p960', name: 'Παλέτα 960 kg',               detail: '120 πακέτα Easy-Break™, παράδοση στο πεζοδρόμιο κατόπιν συνεννόησης', unit: 'παλέτες', kg: 960, price: 380.00 }
+    { id: 'b32',  name: 'Easy-Break™ (Bulk) 32 kg',    detail: '4 πακέτα των 8 kg, παραλαβή από το κατάστημα',                 unit: 'σετ',      kg: 32,  price: 16.00 },
+    { id: 'p240', name: 'Παλέτα 240 kg',               detail: '30 πακέτα Easy-Break™, παραλαβή από το εργοστάσιο',  unit: 'παλέτες', kg: 240, price: 110.00 },
+    { id: 'p480', name: 'Παλέτα 480 kg',               detail: '60 πακέτα Easy-Break™, παραλαβή από το εργοστάσιο',  unit: 'παλέτες', kg: 480, price: 205.00 },
+    { id: 'p960', name: 'Παλέτα 960 kg',               detail: '120 πακέτα Easy-Break™, παραλαβή από το εργοστάσιο', unit: 'παλέτες', kg: 960, price: 380.00 }
   ];
   const eur = v => v.toLocaleString('el-GR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' €';
   const kgs = v => v.toLocaleString('el-GR') + ' kg';
@@ -1476,7 +1519,7 @@ footer .legal-links{ border-top-color: rgba(255,255,255,.14); }
       'ΤΚ': tkDigits,
       'Παραγγελία': summary,
       'Συνολικό βάρος': kgs(chosen.reduce((a, p) => a + qty(p.id) * p.kg, 0)),
-      'Ενδεικτικό σύνολο': eur(total) + ' (τιμές εργοστασίου με ΦΠΑ, χωρίς μεταφορικά)'
+      'Ενδεικτικό σύνολο': eur(total) + ' (τιμές με ΦΠΑ)'
     };
     if(document.getElementById('o-hp').value){ form.hidden = true; done.hidden = false; return; }
     submit.disabled = true; submit.textContent = 'Αποστολή…';
