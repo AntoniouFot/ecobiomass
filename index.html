@@ -732,9 +732,9 @@ footer .legal-links{ border-top-color: rgba(255,255,255,.14); }
 .order-form input{ caret-color: var(--forest); }
 .order-form input::placeholder{ color: var(--g-mute); }
 
-/* ===== Σελίδα «Παλέτες με μεταφορά» ===== */
+/* ===== Σελίδα «Παλέτες με παράδοση» ===== */
 .sr-only{ position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
-.metafora-main{ max-width: 1080px; }
+.metafora-main{ max-width: 900px; }
 .mt-table-wrap{ margin-top: 28px; background: var(--cream-card); border: 1px solid var(--sage-line); border-radius: 14px; overflow: hidden; }
 .mt-table{ width: 100%; border-collapse: collapse; font-family: var(--f-body); font-variant-numeric: tabular-nums; }
 .mt-table thead th{
@@ -801,7 +801,7 @@ footer .legal-links{ border-top-color: rgba(255,255,255,.14); }
   .product-card[data-nav="proion-1"] .card-link, .product-card[data-nav="proion-2"] .card-link{ align-self: stretch; }
 }
 
-/* ζώνη «Παλέτες με μεταφορά» */
+/* ζώνη «Παλέτες με παράδοση» */
 .mt-band{ background: var(--forest); color: var(--cream); }
 .mt-band-inner{
   max-width: var(--wrap); margin: 0 auto; padding: clamp(56px, 9vh, 96px) var(--gut);
@@ -835,7 +835,7 @@ footer .legal-links{ border-top-color: rgba(255,255,255,.14); }
     <ul id="menuList">
       <li><a data-nav="home">Αρχική</a></li>
       <li><a data-nav="proionta">Προϊόντα</a></li>
-      <li><a data-nav="metafora">Με μεταφορά</a></li>
+      <li><a data-nav="metafora">Με παράδοση</a></li>
       <li><a data-nav="epikoinonia">Επικοινωνία</a></li>
     </ul>
   </nav>
@@ -961,15 +961,15 @@ footer .legal-links{ border-top-color: rgba(255,255,255,.14); }
   <section class="mt-band" aria-labelledby="mtBandTitle">
     <div class="mt-band-inner">
       <div class="mt-band-head">
-        <h2 id="mtBandTitle">Παλέτες με μεταφορά</h2>
-        <p>Η τελική τιμή περιλαμβάνει το προϊόν και τη μεταφορά.</p>
+        <h2 id="mtBandTitle">Παλέτες με παράδοση</h2>
+        <p>Η τιμή περιλαμβάνει το προϊόν και την παράδοση.</p>
       </div>
       <dl class="mt-band-prices">
         <div><dt>240 kg</dt><dd>145,00 €</dd></div>
         <div><dt>480 kg</dt><dd>240,00 €</dd></div>
         <div><dt>960 kg</dt><dd>440,00 €</dd></div>
       </dl>
-      <button class="band-btn band-btn-light" data-nav="metafora">Δείτε τις τιμές με μεταφορά</button>
+      <button class="band-btn band-btn-light" data-nav="metafora">Δείτε τις τιμές με παράδοση</button>
     </div>
   </section>
 </div>
@@ -1282,10 +1282,10 @@ footer .legal-links{ border-top-color: rgba(255,255,255,.14); }
         <li>Συμπληρώνετε το ονοματεπώνυμο, το τηλέφωνο, τη διεύθυνση και τον ΤΚ σας.</li>
         <li>Γράφετε την ποσότητα που θέλετε από κάθε προϊόν. Το σύνολο υπολογίζεται αυτόματα.</li>
         <li>Πατάτε «Υποβολή παραγγελίας». Η παραγγελία σας έρχεται σε εμάς με email.</li>
-        <li>Σας καλούμε τηλεφωνικά για να επιβεβαιώσουμε τη διαθεσιμότητα και να κανονίσουμε την παραλαβή ή τη μεταφορά.</li>
+        <li>Σας καλούμε τηλεφωνικά για να επιβεβαιώσουμε τη διαθεσιμότητα και να κανονίσουμε την παραλαβή ή την παράδοση.</li>
         <li>Η αγορά ολοκληρώνεται μόνο όταν την επιβεβαιώσουμε μαζί σας.</li>
       </ol>
-      <p>Τα πακέτα παραλαμβάνονται από το κατάστημα, Αγίου Γεωργίου 100, Κορωπί (Δευτέρα – Σάββατο, 08:00 – 20:00). Οι παλέτες παραλαμβάνονται από το εργοστάσιο ή μεταφέρονται στη διεύθυνσή σας, με τις τιμές της σελίδας «Παλέτες με μεταφορά».</p>
+      <p>Τα πακέτα παραλαμβάνονται από το κατάστημα, Αγίου Γεωργίου 100, Κορωπί (Δευτέρα – Σάββατο, 08:00 – 20:00). Οι παλέτες παραλαμβάνονται από το εργοστάσιο ή παραδίδονται στη διεύθυνσή σας, με τις τιμές της σελίδας «Παλέτες με παράδοση».</p>
     </section>
 
     <form id="orderForm" class="order-form" novalidate>
@@ -1337,44 +1337,35 @@ footer .legal-links{ border-top-color: rgba(255,255,255,.14); }
 <div class="view" id="view-metafora">
   <main class="product-main metafora-main">
     <button class="back-link" data-nav="proionta">← Πίσω στα προϊόντα</button>
-    <h1>Παλέτες με μεταφορά</h1>
-    <p class="description">Οι παλέτες Μπρικέτα Easy-Break™ μεταφέρονται στη διεύθυνσή σας. Η τελική τιμή περιλαμβάνει το προϊόν και τη μεταφορά. Η ημερομηνία παράδοσης ορίζεται κατόπιν συνεννόησης.</p>
+    <h1>Παλέτες με παράδοση</h1>
+    <p class="description">Οι παλέτες Μπρικέτα Easy-Break™ παραδίδονται στη διεύθυνσή σας. Η τιμή περιλαμβάνει το προϊόν και την παράδοση. Η ημερομηνία παράδοσης ορίζεται κατόπιν συνεννόησης.</p>
 
     <div class="mt-table-wrap">
       <table class="mt-table">
-        <caption class="sr-only">Τιμές παλετών Easy-Break™ με μεταφορά</caption>
+        <caption class="sr-only">Τιμές παλετών Easy-Break™ με παράδοση</caption>
         <thead>
-          <tr><th scope="col">Ποσότητα</th><th scope="col">Συσκευασία</th><th scope="col">Τιμή προϊόντος</th><th scope="col">Μεταφορά</th><th scope="col">Σύνολο</th><th scope="col">Ανά κιλό</th></tr>
+          <tr><th scope="col">Ποσότητα</th><th scope="col">Συσκευασία</th><th scope="col">Τιμή</th></tr>
         </thead>
         <tbody>
           <tr>
             <th scope="row"><span class="mt-icon"><svg class="product-thumb" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect class="t-bg" width="400" height="300"/><ellipse cx="200" cy="234" rx="140" ry="10" fill="#000" opacity=".08"/><rect class="t-box" x="88" y="188" width="26" height="20" rx="2"/><rect class="t-box" x="116" y="188" width="26" height="20" rx="2"/><rect class="t-box" x="144" y="188" width="26" height="20" rx="2"/><rect class="t-box" x="172" y="188" width="26" height="20" rx="2"/><rect class="t-box" x="200" y="188" width="26" height="20" rx="2"/><rect class="t-box" x="228" y="188" width="26" height="20" rx="2"/><rect class="t-box" x="256" y="188" width="26" height="20" rx="2"/><rect class="t-box" x="284" y="188" width="26" height="20" rx="2"/><rect class="t-box" x="88" y="166" width="26" height="20" rx="2"/><rect class="t-box" x="116" y="166" width="26" height="20" rx="2"/><rect class="t-box" x="144" y="166" width="26" height="20" rx="2"/><rect class="t-box" x="172" y="166" width="26" height="20" rx="2"/><rect class="t-box" x="200" y="166" width="26" height="20" rx="2"/><rect class="t-box" x="228" y="166" width="26" height="20" rx="2"/><rect class="t-box" x="256" y="166" width="26" height="20" rx="2"/><rect class="t-box" x="284" y="166" width="26" height="20" rx="2"/><rect class="t-box" x="88" y="144" width="26" height="20" rx="2"/><rect class="t-box" x="116" y="144" width="26" height="20" rx="2"/><rect class="t-box" x="144" y="144" width="26" height="20" rx="2"/><rect class="t-box" x="172" y="144" width="26" height="20" rx="2"/><rect class="t-box" x="200" y="144" width="26" height="20" rx="2"/><rect class="t-box" x="228" y="144" width="26" height="20" rx="2"/><rect class="t-box" x="256" y="144" width="26" height="20" rx="2"/><rect class="t-box" x="284" y="144" width="26" height="20" rx="2"/><rect class="t-pallet" x="80" y="210" width="240" height="8"/><rect class="t-pallet" x="86" y="218" width="18" height="12"/><rect class="t-pallet" x="191" y="218" width="18" height="12"/><rect class="t-pallet" x="296" y="218" width="18" height="12"/></svg></span><span class="mt-kg">240 kg</span></th>
             <td data-label="Συσκευασία">Παλέτα, 30 πακέτα των 8 kg</td>
-            <td data-label="Τιμή προϊόντος">110,00 €</td>
-            <td data-label="Μεταφορά">+ 35,00 €</td>
-            <td data-label="Σύνολο" class="mt-total">145,00 €</td>
-            <td data-label="Ανά κιλό">0,604 €</td>
+            <td data-label="Τιμή" class="mt-total">145,00 €</td>
           </tr>
           <tr>
             <th scope="row"><span class="mt-icon"><svg class="product-thumb" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect class="t-bg" width="400" height="300"/><ellipse cx="200" cy="234" rx="140" ry="10" fill="#000" opacity=".08"/><rect class="t-box" x="88" y="188" width="26" height="20" rx="2"/><rect class="t-box" x="116" y="188" width="26" height="20" rx="2"/><rect class="t-box" x="144" y="188" width="26" height="20" rx="2"/><rect class="t-box" x="172" y="188" width="26" height="20" rx="2"/><rect class="t-box" x="200" y="188" width="26" height="20" rx="2"/><rect class="t-box" x="228" y="188" width="26" height="20" rx="2"/><rect class="t-box" x="256" y="188" width="26" height="20" rx="2"/><rect class="t-box" x="284" y="188" width="26" height="20" rx="2"/><rect class="t-box" x="88" y="166" width="26" height="20" rx="2"/><rect class="t-box" x="116" y="166" width="26" height="20" rx="2"/><rect class="t-box" x="144" y="166" width="26" height="20" rx="2"/><rect class="t-box" x="172" y="166" width="26" height="20" rx="2"/><rect class="t-box" x="200" y="166" width="26" height="20" rx="2"/><rect class="t-box" x="228" y="166" width="26" height="20" rx="2"/><rect class="t-box" x="256" y="166" width="26" height="20" rx="2"/><rect class="t-box" x="284" y="166" width="26" height="20" rx="2"/><rect class="t-box" x="88" y="144" width="26" height="20" rx="2"/><rect class="t-box" x="116" y="144" width="26" height="20" rx="2"/><rect class="t-box" x="144" y="144" width="26" height="20" rx="2"/><rect class="t-box" x="172" y="144" width="26" height="20" rx="2"/><rect class="t-box" x="200" y="144" width="26" height="20" rx="2"/><rect class="t-box" x="228" y="144" width="26" height="20" rx="2"/><rect class="t-box" x="256" y="144" width="26" height="20" rx="2"/><rect class="t-box" x="284" y="144" width="26" height="20" rx="2"/><rect class="t-box" x="88" y="122" width="26" height="20" rx="2"/><rect class="t-box" x="116" y="122" width="26" height="20" rx="2"/><rect class="t-box" x="144" y="122" width="26" height="20" rx="2"/><rect class="t-box" x="172" y="122" width="26" height="20" rx="2"/><rect class="t-box" x="200" y="122" width="26" height="20" rx="2"/><rect class="t-box" x="228" y="122" width="26" height="20" rx="2"/><rect class="t-box" x="256" y="122" width="26" height="20" rx="2"/><rect class="t-box" x="284" y="122" width="26" height="20" rx="2"/><rect class="t-box" x="88" y="100" width="26" height="20" rx="2"/><rect class="t-box" x="116" y="100" width="26" height="20" rx="2"/><rect class="t-box" x="144" y="100" width="26" height="20" rx="2"/><rect class="t-box" x="172" y="100" width="26" height="20" rx="2"/><rect class="t-box" x="200" y="100" width="26" height="20" rx="2"/><rect class="t-box" x="228" y="100" width="26" height="20" rx="2"/><rect class="t-box" x="256" y="100" width="26" height="20" rx="2"/><rect class="t-box" x="284" y="100" width="26" height="20" rx="2"/><rect class="t-pallet" x="80" y="210" width="240" height="8"/><rect class="t-pallet" x="86" y="218" width="18" height="12"/><rect class="t-pallet" x="191" y="218" width="18" height="12"/><rect class="t-pallet" x="296" y="218" width="18" height="12"/></svg></span><span class="mt-kg">480 kg</span></th>
             <td data-label="Συσκευασία">Παλέτα, 60 πακέτα των 8 kg</td>
-            <td data-label="Τιμή προϊόντος">205,00 €</td>
-            <td data-label="Μεταφορά">+ 35,00 €</td>
-            <td data-label="Σύνολο" class="mt-total">240,00 €</td>
-            <td data-label="Ανά κιλό">0,500 €</td>
+            <td data-label="Τιμή" class="mt-total">240,00 €</td>
           </tr>
           <tr>
             <th scope="row"><span class="mt-icon"><svg class="product-thumb" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect class="t-bg" width="400" height="300"/><ellipse cx="200" cy="234" rx="140" ry="10" fill="#000" opacity=".08"/><rect class="t-box" x="88" y="188" width="26" height="20" rx="2"/><rect class="t-box" x="116" y="188" width="26" height="20" rx="2"/><rect class="t-box" x="144" y="188" width="26" height="20" rx="2"/><rect class="t-box" x="172" y="188" width="26" height="20" rx="2"/><rect class="t-box" x="200" y="188" width="26" height="20" rx="2"/><rect class="t-box" x="228" y="188" width="26" height="20" rx="2"/><rect class="t-box" x="256" y="188" width="26" height="20" rx="2"/><rect class="t-box" x="284" y="188" width="26" height="20" rx="2"/><rect class="t-box" x="88" y="166" width="26" height="20" rx="2"/><rect class="t-box" x="116" y="166" width="26" height="20" rx="2"/><rect class="t-box" x="144" y="166" width="26" height="20" rx="2"/><rect class="t-box" x="172" y="166" width="26" height="20" rx="2"/><rect class="t-box" x="200" y="166" width="26" height="20" rx="2"/><rect class="t-box" x="228" y="166" width="26" height="20" rx="2"/><rect class="t-box" x="256" y="166" width="26" height="20" rx="2"/><rect class="t-box" x="284" y="166" width="26" height="20" rx="2"/><rect class="t-box" x="88" y="144" width="26" height="20" rx="2"/><rect class="t-box" x="116" y="144" width="26" height="20" rx="2"/><rect class="t-box" x="144" y="144" width="26" height="20" rx="2"/><rect class="t-box" x="172" y="144" width="26" height="20" rx="2"/><rect class="t-box" x="200" y="144" width="26" height="20" rx="2"/><rect class="t-box" x="228" y="144" width="26" height="20" rx="2"/><rect class="t-box" x="256" y="144" width="26" height="20" rx="2"/><rect class="t-box" x="284" y="144" width="26" height="20" rx="2"/><rect class="t-box" x="88" y="122" width="26" height="20" rx="2"/><rect class="t-box" x="116" y="122" width="26" height="20" rx="2"/><rect class="t-box" x="144" y="122" width="26" height="20" rx="2"/><rect class="t-box" x="172" y="122" width="26" height="20" rx="2"/><rect class="t-box" x="200" y="122" width="26" height="20" rx="2"/><rect class="t-box" x="228" y="122" width="26" height="20" rx="2"/><rect class="t-box" x="256" y="122" width="26" height="20" rx="2"/><rect class="t-box" x="284" y="122" width="26" height="20" rx="2"/><rect class="t-box" x="88" y="100" width="26" height="20" rx="2"/><rect class="t-box" x="116" y="100" width="26" height="20" rx="2"/><rect class="t-box" x="144" y="100" width="26" height="20" rx="2"/><rect class="t-box" x="172" y="100" width="26" height="20" rx="2"/><rect class="t-box" x="200" y="100" width="26" height="20" rx="2"/><rect class="t-box" x="228" y="100" width="26" height="20" rx="2"/><rect class="t-box" x="256" y="100" width="26" height="20" rx="2"/><rect class="t-box" x="284" y="100" width="26" height="20" rx="2"/><rect class="t-box" x="88" y="78" width="26" height="20" rx="2"/><rect class="t-box" x="116" y="78" width="26" height="20" rx="2"/><rect class="t-box" x="144" y="78" width="26" height="20" rx="2"/><rect class="t-box" x="172" y="78" width="26" height="20" rx="2"/><rect class="t-box" x="200" y="78" width="26" height="20" rx="2"/><rect class="t-box" x="228" y="78" width="26" height="20" rx="2"/><rect class="t-box" x="256" y="78" width="26" height="20" rx="2"/><rect class="t-box" x="284" y="78" width="26" height="20" rx="2"/><rect class="t-box" x="88" y="56" width="26" height="20" rx="2"/><rect class="t-box" x="116" y="56" width="26" height="20" rx="2"/><rect class="t-box" x="144" y="56" width="26" height="20" rx="2"/><rect class="t-box" x="172" y="56" width="26" height="20" rx="2"/><rect class="t-box" x="200" y="56" width="26" height="20" rx="2"/><rect class="t-box" x="228" y="56" width="26" height="20" rx="2"/><rect class="t-box" x="256" y="56" width="26" height="20" rx="2"/><rect class="t-box" x="284" y="56" width="26" height="20" rx="2"/><rect class="t-pallet" x="80" y="210" width="240" height="8"/><rect class="t-pallet" x="86" y="218" width="18" height="12"/><rect class="t-pallet" x="191" y="218" width="18" height="12"/><rect class="t-pallet" x="296" y="218" width="18" height="12"/></svg></span><span class="mt-kg">960 kg</span></th>
             <td data-label="Συσκευασία">Παλέτα, 120 πακέτα των 8 kg</td>
-            <td data-label="Τιμή προϊόντος">380,00 €</td>
-            <td data-label="Μεταφορά">+ 60,00 €</td>
-            <td data-label="Σύνολο" class="mt-total">440,00 €</td>
-            <td data-label="Ανά κιλό">0,458 €</td>
+            <td data-label="Τιμή" class="mt-total">440,00 €</td>
           </tr>
         </tbody>
       </table>
     </div>
-    <p class="mt-note">Όλες οι τιμές περιλαμβάνουν ΦΠΑ.</p>
+    <p class="mt-note">Όλες οι τιμές περιλαμβάνουν ΦΠΑ 24%.</p>
 
     <div class="buttons">
       <button class="btn-buy" data-nav="agora">Παραγγελία</button>
@@ -1429,10 +1420,10 @@ footer .legal-links{ border-top-color: rgba(255,255,255,.14); }
     <h2>4. Παραγγελίες</h2>
     <p>Οι παραγγελίες γίνονται μέσω της φόρμας «Αγορά» του ιστότοπου, τηλεφωνικά ή με email. Η υποβολή της φόρμας αποτελεί αίτημα παραγγελίας και όχι ολοκληρωμένη αγορά: η Εταιρεία επικοινωνεί τηλεφωνικά με τον πελάτη και η σύμβαση καταρτίζεται όταν η Εταιρεία επιβεβαιώσει την παραγγελία. Η Εταιρεία μπορεί να αρνηθεί ή να ακυρώσει παραγγελία σε περίπτωση μη διαθεσιμότητας ή προφανούς λάθους στην τιμή, ενημερώνοντας τον πελάτη και επιστρέφοντας τυχόν ποσό που έχει καταβληθεί.</p>
 
-    <h2>5. Παραλαβή και μεταφορά</h2>
+    <h2>5. Παραλαβή και παράδοση</h2>
     <ul>
       <li>Τα προϊόντα σε πακέτα (Easy-Break™ 8 kg, Πυρόδισκοι™ 6 kg και Easy-Break™ Bulk 32 kg) παραλαμβάνονται μόνο από το κατάστημα της Εταιρείας, Αγίου Γεωργίου 100, Κορωπί Αττικής, Δευτέρα – Σάββατο, 08:00 – 20:00. Δεν αποστέλλονται.</li>
-      <li>Οι παραγγελίες σε παλέτα (240 kg, 480 kg, 960 kg) παραλαμβάνονται από το εργοστάσιο της Εταιρείας, κατόπιν συνεννόησης για την ημερομηνία παραλαβής, ή μεταφέρονται στη διεύθυνση του πελάτη με την επιπλέον χρέωση μεταφοράς που αναγράφεται στη σελίδα «Παλέτες με μεταφορά».</li>
+      <li>Οι παραγγελίες σε παλέτα (240 kg, 480 kg, 960 kg) παραλαμβάνονται από το εργοστάσιο της Εταιρείας, κατόπιν συνεννόησης για την ημερομηνία παραλαβής, ή παραδίδονται στη διεύθυνση του πελάτη, με τις τιμές που αναγράφονται στη σελίδα «Παλέτες με παράδοση».</li>
       <li>Ο χρόνος παραλαβής ή παράδοσης συμφωνείται με τον πελάτη κατά την επιβεβαίωση της παραγγελίας.</li>
     </ul>
 
@@ -1594,9 +1585,9 @@ footer .legal-links{ border-top-color: rgba(255,255,255,.14); }
     { id: 'p240', name: 'Παλέτα 240 kg',               detail: '30 πακέτα Easy-Break™, παραλαβή από το εργοστάσιο',  unit: 'παλέτες', kg: 240, price: 110.00 },
     { id: 'p480', name: 'Παλέτα 480 kg',               detail: '60 πακέτα Easy-Break™, παραλαβή από το εργοστάσιο',  unit: 'παλέτες', kg: 480, price: 205.00 },
     { id: 'p960', name: 'Παλέτα 960 kg',               detail: '120 πακέτα Easy-Break™, παραλαβή από το εργοστάσιο', unit: 'παλέτες', kg: 960, price: 380.00 },
-    { id: 'm240', name: 'Παλέτα 240 kg με μεταφορά',   detail: '30 πακέτα Easy-Break™, μεταφορά στη διεύθυνσή σας (110,00 € + 35,00 € μεταφορά)',  unit: 'παλέτες', kg: 240, price: 145.00 },
-    { id: 'm480', name: 'Παλέτα 480 kg με μεταφορά',   detail: '60 πακέτα Easy-Break™, μεταφορά στη διεύθυνσή σας (205,00 € + 35,00 € μεταφορά)',  unit: 'παλέτες', kg: 480, price: 240.00 },
-    { id: 'm960', name: 'Παλέτα 960 kg με μεταφορά',   detail: '120 πακέτα Easy-Break™, μεταφορά στη διεύθυνσή σας (380,00 € + 60,00 € μεταφορά)', unit: 'παλέτες', kg: 960, price: 440.00 }
+    { id: 'm240', name: 'Παλέτα 240 kg με παράδοση',   detail: '30 πακέτα Easy-Break™, παράδοση στη διεύθυνσή σας',  unit: 'παλέτες', kg: 240, price: 145.00 },
+    { id: 'm480', name: 'Παλέτα 480 kg με παράδοση',   detail: '60 πακέτα Easy-Break™, παράδοση στη διεύθυνσή σας',  unit: 'παλέτες', kg: 480, price: 240.00 },
+    { id: 'm960', name: 'Παλέτα 960 kg με παράδοση',   detail: '120 πακέτα Easy-Break™, παράδοση στη διεύθυνσή σας', unit: 'παλέτες', kg: 960, price: 440.00 }
   ];
   const eur = v => v.toLocaleString('el-GR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' €';
   const kgs = v => v.toLocaleString('el-GR') + ' kg';
